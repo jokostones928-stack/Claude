@@ -9,7 +9,7 @@ export const theme = {
   hand: "Caveat, cursive",
   sans: "Inter, system-ui, sans-serif",
   series: "Jejak",
-  author: "Given Sean",
+  author: "Gimintron",
 } as const;
 
 export const FPS = 30;

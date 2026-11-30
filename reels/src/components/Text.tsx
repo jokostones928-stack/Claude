@@ -126,7 +126,7 @@ export const Signature: React.FC<{ from?: number; size?: number; color?: string 
   size = 120,
   color = theme.ink,
 }) => {
-  const w = size * 4.2;
+  const w = size * 0.42 * theme.author.length;
   return (
     <div style={{ position: "relative", display: "inline-block" }}>
       <Handwrite text={theme.author} from={from} size={size} color={color} cps={14} />

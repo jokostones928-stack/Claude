@@ -66,22 +66,28 @@ export const Stage: React.FC<{ children: React.ReactNode; style?: React.CSSPrope
   </div>
 );
 
-const chunk = (text: string, max = 30) => {
+const SUBTITLE_TOP = 1455;
+
+// Cut a line into phrases of similar length, so no subtitle is left with a single stray word.
+const chunk = (text: string, max = 28) => {
+  const words = text.split(" ");
+  const target = text.length / Math.ceil(text.length / max);
   const out: string[] = [];
   let cur = "";
-  for (const w of text.split(" ")) {
-    if (cur && (cur + " " + w).length > max) {
+  for (const w of words) {
+    const next = cur ? cur + " " + w : w;
+    if (cur && (next.length > max || cur.length >= target)) {
       out.push(cur);
       cur = w;
     } else {
-      cur = cur ? cur + " " + w : w;
+      cur = next;
     }
   }
   if (cur) out.push(cur);
   return out;
 };
 
-// Captions follow the narration: each line is cut into short phrases,
+// Subtitles follow the narration: each line is cut into short phrases,
 // timed by their share of the line's length.
 export const Captions: React.FC<{ lines: Line[]; cues: number[]; duration: number }> = ({ lines, cues, duration }) => {
   const frame = useCurrentFrame();
@@ -101,22 +107,24 @@ export const Captions: React.FC<{ lines: Line[]; cues: number[]; duration: numbe
     }
   });
   if (!active) return null;
+  // Subtitles sit low, in a dark label, so they never get confused with the drawing above.
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: SAFE.side,
-        right: SAFE.side,
-        top: 1390,
-        textAlign: "center",
-        fontFamily: theme.sans,
-        fontWeight: 600,
-        fontSize: 46,
-        lineHeight: 1.2,
-        color: theme.ink,
-      }}
-    >
-      <span style={{ background: theme.paper, padding: "6px 18px", boxShadow: `0 0 0 3px ${theme.paper}` }}>{active}</span>
+    <div style={{ position: "absolute", left: 0, right: 0, top: SUBTITLE_TOP, display: "flex", justifyContent: "center" }}>
+      <div
+        style={{
+          background: theme.ink,
+          color: theme.paper,
+          fontFamily: theme.sans,
+          fontWeight: 600,
+          fontSize: 50,
+          lineHeight: 1.15,
+          padding: "18px 34px 20px",
+          borderRadius: 18,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {active}
+      </div>
     </div>
   );
 };
