@@ -1,0 +1,27 @@
+{
+  "name": "jejak-reels",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Template Instagram Reels bergaya sketsa editorial — Jejak, oleh Given Sean",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Jejak-Caesar out/jejak-01-caesar.mp4",
+    "still": "remotion still Jejak-Caesar out/still.png",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "@remotion/bundler": "^4.0.547",
+    "@remotion/cli": "^4.0.547",
+    "@remotion/renderer": "^4.0.547",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547",
+    "roughjs": "^4.6.6",
+    "typescript": "^7.0.2"
+  }
+}

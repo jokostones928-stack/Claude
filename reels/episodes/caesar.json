@@ -1,0 +1,92 @@
+{
+  "id": "caesar",
+  "number": 1,
+  "title": "Rubicon",
+  "scenes": [
+    {
+      "type": "hook",
+      "headline": "Satu sungai kecil mengubah sejarah dunia.",
+      "accent": "sungai kecil",
+      "lines": [
+        { "text": "Satu sungai kecil pernah mengubah sejarah dunia." },
+        { "text": "Namanya: Rubicon.", "say": "Namanya, Rubikon." }
+      ]
+    },
+    {
+      "type": "note",
+      "sketch": "columns",
+      "kicker": "Roma",
+      "headline": "49 SM",
+      "notes": ["baru menaklukkan Galia", "populer & punya pasukan setia", "Senat: “Bubarkan pasukanmu!”"],
+      "lines": [
+        { "text": "Tahun 49 sebelum Masehi. Julius Caesar baru saja menaklukkan Galia.", "say": "Tahun empat puluh sembilan sebelum Masehi. Yulius Sesar baru saja menaklukkan Galia." },
+        { "text": "Ia populer, kaya, dan punya pasukan yang setia." },
+        { "text": "Senat Romawi ketakutan. Perintahnya jelas: bubarkan pasukanmu, pulang sendirian.", "say": "Senat Romawi ketakutan. Perintahnya jelas. Bubarkan pasukanmu, pulang sendirian." }
+      ]
+    },
+    {
+      "type": "note",
+      "sketch": "map",
+      "kicker": "Perbatasan",
+      "headline": "Garis yang tak boleh dilewati",
+      "notes": [],
+      "stamp": "Tidak ada jalan pulang.",
+      "lines": [
+        { "text": "Batasnya adalah Sungai Rubicon.", "say": "Batasnya adalah Sungai Rubikon." },
+        { "text": "Menurut hukum Romawi, jenderal yang menyeberang membawa pasukan berarti menyatakan perang kepada negaranya sendiri." },
+        { "text": "Tidak ada jalan pulang." }
+      ]
+    },
+    {
+      "type": "quote",
+      "sketch": "dice",
+      "quote": "Alea iacta est.",
+      "translation": "Dadu telah dilempar.",
+      "attribution": "Julius Caesar, menurut Suetonius",
+      "lines": [
+        { "text": "Caesar terdiam di tepi sungai. Lalu ia melangkah.", "say": "Sesar terdiam di tepi sungai. Lalu ia melangkah." },
+        { "text": "“Alea iacta est.” Dadu telah dilempar.", "say": "Alea yakta est. Dadu telah dilempar." }
+      ]
+    },
+    {
+      "type": "timeline",
+      "kicker": "Setelah itu",
+      "headline": "Harga sebuah keputusan",
+      "events": [
+        { "year": "49 SM", "label": "Menyeberangi Rubicon" },
+        { "year": "48 SM", "label": "Mengalahkan Pompeius" },
+        { "year": "44 SM", "label": "Diktator seumur hidup" },
+        { "year": "15 Maret 44 SM", "label": "Dibunuh para senator", "accent": true }
+      ],
+      "lines": [
+        { "text": "Perang saudara pecah." },
+        { "text": "Tahun berikutnya, Caesar mengalahkan Pompeius.", "say": "Tahun berikutnya, Sesar mengalahkan Pompeyus." },
+        { "text": "Ia menjadi penguasa tunggal Roma." },
+        { "text": "Tapi lima tahun setelah menyeberang, ia dibunuh di tengah sidang Senat." }
+      ]
+    },
+    {
+      "type": "list",
+      "kicker": "Pelajarannya",
+      "headline": "Kita semua punya Rubicon sendiri.",
+      "accent": "Rubicon",
+      "items": ["Resign dari pekerjaan", "Memulai usaha", "Berkata jujur"],
+      "punch": "Pikir lama di tepi sungai. Begitu menyeberang, jangan setengah-setengah.",
+      "lines": [
+        { "text": "Kita semua punya Rubicon sendiri.", "say": "Kita semua punya Rubikon sendiri." },
+        { "text": "Resign dari pekerjaan. Memulai usaha. Mengatakan hal yang jujur.", "say": "Risain dari pekerjaan. Memulai usaha. Mengatakan hal yang jujur." },
+        { "text": "Berpikirlah lama di tepi sungai." },
+        { "text": "Tapi begitu menyeberang, jangan setengah-setengah." }
+      ]
+    },
+    {
+      "type": "outro",
+      "headline": "Apa Rubicon-mu?",
+      "cta": "Ikuti untuk jejak sejarah berikutnya",
+      "lines": [
+        { "text": "Jadi, apa Rubicon-mu?", "say": "Jadi, apa Rubikon mu?" },
+        { "text": "Ikuti untuk jejak sejarah berikutnya." }
+      ]
+    }
+  ]
+}
