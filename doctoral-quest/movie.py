@@ -94,9 +94,6 @@ def battle(t, flash, shake, nod):
         else: d.rectangle([x+2, yy-1, x+9, yy+1], fill=hc)
         d.rectangle([x+3, yy+4, x+4, yy+4], fill=(10,10,10)); d.rectangle([x+7, yy+4, x+8, yy+4], fill=(10,10,10))
     d.rectangle([118,108,255,121], fill=(107,75,42)); d.rectangle([118,108,255,110], fill=(138,98,55))
-    if flash:
-        ov = Image.new('RGB', (GW, GH), RED); im = Image.blend(im, ov, 0.0); d = ImageDraw.Draw(im)
-        d.rectangle([118,70,255,121], outline=(255,255,255), width=2)
     for k, (ax, ac) in enumerate([(16, (199,154,58)), (64, (31,47,85))]):
         yy = 92 + int(t*2.2 + k) % 2
         d.rectangle([ax, yy+12, ax+13, yy+33], fill=ac); d.rectangle([ax+3, yy, ax+11, yy+9], fill=(227,169,121))
@@ -106,17 +103,8 @@ def battle(t, flash, shake, nod):
     if SUMMON[0] < t < SUMMON[1]:
         k = (t - SUMMON[0]) / (SUMMON[1] - SUMMON[0]); al = math.sin(math.pi*k)
         ov = Image.new('RGBA', (GW, GH), (0,0,0,0)); od = ImageDraw.Draw(ov)
-        r = int(10 + 24*k); od.ellipse([49-r, 128-r//3, 49+r, 128+r//3], outline=(255,240,170, int(255*al)), width=2)
-        for j in range(8):                       # sparkles rising
-            sx = 36 + (j*13) % 30; sy = int(132 - ((t*60 + j*17) % 50)); od.rectangle([sx, sy, sx+1, sy+1], fill=(255,255,220, int(255*al)))
+        r = int(10 + 24*k); od.ellipse([49-r, 128-r//3, 49+r, 128+r//3], outline=(110,150,220, int(200*al)), width=2)
         im = Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB'); d = ImageDraw.Draw(im)
-    if LIMIT[0] + 0.4 < t < LIMIT[1]:
-        k = ((t - LIMIT[0] - 0.4) % 0.6) / 0.6
-        for j in range(5):
-            y0 = 96 + j*6; x1 = int(lerp(60, 260, min(1, k*1.6)))
-            d.line([(60, y0), (x1, y0 - 10 + j*4)], fill=(255,255,255), width=1)
-        if k > .55:
-            r = int((k-.55)*160); d.ellipse([195-r, 98-r, 195+r, 98+r], outline=(255,255,255), width=3)
     return im
 
 def typed(text, t0, t, cps=34):
@@ -305,11 +293,11 @@ def render(t):
         textbox(d, lines, t)
         card(d, 1, 0, 'Doctoral Candidate')
         if t > 8.4:
-            f = (t-8.4)/0.6; ov = Image.new('RGB', (VW, VH), (255,255,255))
-            if int(t*14) % 2: img = Image.blend(img, ov, 0.7)
+            img = Image.blend(img, Image.new('RGB', (VW, VH), (0,0,0)), ease((t-8.4)/0.6))
         return img
     if t < 21.0:                                  # ---- battle
         header(d, 'Boss battle')
+        fade_in = 1 - ease((t-9.0)/0.5)
         me, boss, say, s0, hit, atb, brk = battle_state(t)
         shake = 0; flash = False
         if hit:
@@ -322,13 +310,14 @@ def render(t):
         if hit:
             dmg = next(v for tt, k, v in BEV if tt == hit[0])
             pos = (GX+770, GY+200) if hit[1] == 'hitboss' else (GX+200, GY+280)
-            d.text((pos[0], pos[1] - int((t-hit[0])*120)), f'-{dmg}', font=F[40], fill=(255,255,255), anchor='mm', stroke_width=5, stroke_fill=(0,0,0))
+            d.text((pos[0], pos[1] - int((t-hit[0])*120)), f'-{dmg}', font=F[40], fill=(226,232,244), anchor='mm', stroke_width=5, stroke_fill=(0,0,0))
         ability = 'Deep Focus' if SUMMON[0] < t < SUMMON[1] else 'Defend the Contribution' if LIMIT[0] < t < LIMIT[1] else ''
         if ability:
             tw = d.textlength(ability, font=F[32]); bx0 = int(VW//2 - tw/2 - 50)
             box(d, (bx0, GY + 20, VW - bx0, GY + 104)); d.text((VW//2, GY + 62), ability, font=F[32], fill=INK, anchor='mm')
             if SUMMON[0] + 0.5 < t < SUMMON[1]:
                 d.text((GX + 200, GY + 250 - int((t-SUMMON[0])*30)), 'ATK x2', font=F[32], fill=INK, anchor='mm', stroke_width=4, stroke_fill=(0,0,0))
+        if fade_in > 0: img = Image.blend(img, Image.new('RGB', (VW, VH), (0,0,0)), fade_in); d = ImageDraw.Draw(img)
         textbox(d, [typed(say, s0, t)], t)
         box(d, (40, 1420, VW-40, 1860))
         bar(d, 90, 1500, VW-180, 34, boss/100, RED, 'The Proposal Committee', f'{boss}')
@@ -338,7 +327,7 @@ def render(t):
         bcol = (236,196,120)
         bar(d, 90 + hw + 60, 1740, hw, 26, brk, bcol, 'BREAKTHROUGH', 'MAX' if brk >= .999 else '')
 
-        if t > 20.4 and int(t*14) % 2: img = Image.blend(img, Image.new('RGB', (VW, VH), (255,255,255)), 0.75)
+        if t > 20.4: img = Image.blend(img, Image.new('RGB', (VW, VH), (0,0,0)), ease((t-20.4)/0.6))
         return img
     if t < 29.0:                                  # ---- stage clear with the photo
         k = ease((t-21.0)/0.8)
@@ -364,6 +353,7 @@ def render(t):
                 cx = 220 + i*320; k = ease((t-25.4-i*0.5)/0.3)
                 orb(img, cx, 1745, int(36*k)+2, col, t); d = ImageDraw.Draw(img)
                 d.text((cx, 1825), nm, font=F[16], fill=INK, anchor='mm')
+        if t < 21.5: img = Image.blend(img, Image.new('RGB', (VW, VH), (0,0,0)), 1 - ease((t-21.0)/0.5))
         return img
     if t < 36.0:                                  # ---- new stage unlocked + roster
         header(d, 'World map')
@@ -430,7 +420,7 @@ put(audio, seq(lvl, 120, vol=.12, duty=.25), 24.2)
 noise = lambda dur, vol: np.random.default_rng(1).uniform(-1, 1, int(SR*dur))*np.linspace(1, 0, int(SR*dur))*vol
 for tt, k, v in HITS: put(audio, noise(.25, .35), tt); put(audio, seq([(60 if k == 'hitme' else 84, .1), (55 if k == 'hitme' else 79, .1)], 120, vol=.15), tt)
 put(audio, seq([(84,.1),(88,.1),(91,.2)], 120, vol=.12), 1.9)
-for tt in (8.4, 20.4): put(audio, seq([(96,.05),(91,.05)]*4, 120, vol=.08), tt)
+for tt in (8.4, 20.4): put(audio, noise(.6, .12)[::-1], tt)
 put(audio, seq([(60,.08),(64,.08),(67,.08),(72,.08),(76,.08),(79,.08),(84,.08),(88,.08),(91,.5)], 120, vol=.11, duty=.25), SUMMON[0])
 put(audio, seq([(91,.05),(96,.05)]*8, 120, vol=.05, duty=.25), SUMMON[0]+1.0)
 put(audio, seq([(57,.1),(64,.1),(69,.1),(76,.4)], 120, 'tri', .3), LIMIT[0])
