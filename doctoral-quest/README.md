@@ -9,7 +9,7 @@ The dissertation journey as a pixel RPG in a late-90s JRPG style. All the art, t
 | `index.html` | The playable game, in a single file. Open it in a browser. |
 | `movie.py` | Renders the movie `doctoral-quest-chapter1.mp4` (1080x1920, 40 s, sound effects only, no music). |
 | `stage1.jpg` | The photo from the proposal seminar, shown in the game and the movie. |
-| `fonts/` | Press Start 2P, Pixelify Sans and Cinzel (SIL Open Font License). |
+| `fonts/` | Barlow, Cinzel, Pixelify Sans and Press Start 2P (SIL Open Font License). |
 
 ## Running it
 
@@ -32,7 +32,7 @@ Open this folder in Claude Code Desktop, then paste:
 ```text
 This folder contains "Doctoral Quest", a pixel RPG about my doctoral studies at FEB UI.
 - index.html = the playable game (canvas 256x176, pixelated; blue-gradient JRPG windows;
-  Cinzel + Pixelify fonts; progress in localStorage key "dq4").
+  Cinzel + Barlow fonts, restrained classic menu look with no glows; progress in localStorage key "dq4").
 - movie.py = renders a vertical 1080x1920 movie with PIL + numpy + ffmpeg,
   with sound effects only (no music), synthesized in numpy.
 

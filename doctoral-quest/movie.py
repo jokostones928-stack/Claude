@@ -15,9 +15,9 @@ from PIL import ImageFilter
 def _px(n):
     f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'Pixelify.ttf'), n); f.set_variation_by_name('SemiBold'); return f
 def CZ(n):
-    f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'Cinzel.ttf'), n); f.set_variation_by_name('Black'); return f
-F = {n: _px(int(n*1.45)) for n in (16, 24, 32, 40, 56, 72)}
-NAVY, PANEL, INK, MUTE, YEL, RED, GRN, BLUE = (15,21,48), (24,32,74), (244,241,228), (169,176,214), (255,214,10), (255,90,78), (110,224,106), (95,184,255)
+    f = ImageFont.truetype(os.path.join(HERE, 'fonts', 'Cinzel.ttf'), n); f.set_variation_by_name('Bold'); return f
+F = {n: ImageFont.truetype(os.path.join(HERE, 'fonts', 'Barlow-Medium.ttf'), int(n*1.45)) for n in (16, 24, 32, 40, 56, 72)}
+NAVY, PANEL, INK, MUTE, YEL, RED, GRN, BLUE = (15,21,48), (24,32,74), (244,246,251), (169,181,211), (233,220,176), (214,96,96), (112,200,150), (110,170,230)
 
 PAL = {'k':(22,22,28),'s':(227,169,121),'g':(10,10,10),'n':(36,53,107),'N':(24,36,76),'w':(246,246,240),'p':(29,29,36),'b':(13,13,16)}
 HERO = ['...kkkk...','..kkkkkk..','..kssssk..','..gg.ggg..','..ssssss..','...ssss...','..nnnnnn..','.nnnwwnnn.','.snnwwnns.','..nnwwnn..','..NNNNNN..','..pp..pp..','..pp..pp..','..bb..bb..']
@@ -107,7 +107,7 @@ def battle(t, flash, shake, nod):
         k = (t - SUMMON[0]) / (SUMMON[1] - SUMMON[0]); al = math.sin(math.pi*k)
         ov = Image.new('RGBA', (GW, GH), (0,0,0,0)); od = ImageDraw.Draw(ov)
         for j in range(7):
-            x = 38 + j*4; od.polygon([(x-2+j, 0), (x+6+j, 0), (x+3, 130), (x+1, 130)], fill=(255,220,110, int(120*al)))
+            x = 38 + j*4; od.polygon([(x-2+j, 0), (x+6+j, 0), (x+3, 130), (x+1, 130)], fill=(255,240,200, int(60*al)))
         for ax in (16, 64):                      # promotor & co-promotor glow
             od.rectangle([ax-3, 88, ax+16, 136], outline=(255,230,140, int(255*al)), width=2)
         r = int(10 + 24*k); od.ellipse([49-r, 128-r//3, 49+r, 128+r//3], outline=(255,240,170, int(255*al)), width=2)
@@ -118,7 +118,7 @@ def battle(t, flash, shake, nod):
         k = ((t - LIMIT[0] - 0.4) % 0.6) / 0.6
         for j in range(5):
             y0 = 96 + j*6; x1 = int(lerp(60, 260, min(1, k*1.6)))
-            d.line([(60, y0), (x1, y0 - 10 + j*4)], fill=[(255,255,255),(255,214,10),(95,184,255)][j % 3], width=2)
+            d.line([(60, y0), (x1, y0 - 10 + j*4)], fill=(255,255,255), width=1)
         if k > .55:
             r = int((k-.55)*160); d.ellipse([195-r, 98-r, 195+r, 98+r], outline=(255,255,255), width=3)
     return im
@@ -139,14 +139,13 @@ _BOX = {}
 def box(d, xy, fill=None, out=None):
     x0, y0, x1, y1 = [int(v) for v in xy]; w, h = x1-x0, y1-y0
     if (w, h) not in _BOX:
-        g = grad_fill((w, h), [(52,86,200), (28,52,150), (10,20,78)]).convert('RGBA')
-        m = Image.new('L', (w, h)); ImageDraw.Draw(m).rounded_rectangle([0, 0, w-1, h-1], 22, fill=255); g.putalpha(m)
-        ImageDraw.Draw(g).rounded_rectangle([3, 3, w-4, h-4], 20, outline=(236,240,255), width=5)
-        ImageDraw.Draw(g).rounded_rectangle([9, 9, w-10, h-10], 15, outline=(110,140,230), width=1)
+        g = grad_fill((w, h), [(46,78,160), (24,44,112), (9,20,58)]).convert('RGBA')
+        m = Image.new('L', (w, h)); ImageDraw.Draw(m).rounded_rectangle([0, 0, w-1, h-1], 12, fill=255); g.putalpha(m)
+        ImageDraw.Draw(g).rounded_rectangle([1, 1, w-2, h-2], 11, outline=(207,214,230), width=4)
         _BOX[(w, h)] = g
     img = d._image
-    sh = Image.new('L', (w, h)); ImageDraw.Draw(sh).rounded_rectangle([0, 0, w-1, h-1], 22, fill=150)
-    img.paste((0,0,0), (x0+8, y0+10), sh)
+    sh = Image.new('L', (w, h)); ImageDraw.Draw(sh).rounded_rectangle([0, 0, w-1, h-1], 12, fill=160)
+    img.paste((0,0,0), (x0+4, y0+6), sh)
     img.paste(_BOX[(w, h)], (x0, y0), _BOX[(w, h)])
 
 def textbox(d, lines, t):
@@ -160,11 +159,10 @@ def textbox(d, lines, t):
 def bar(d, x, y, w, h, frac, col, label, val):
     d.text((x, y-40), label, font=F[24], fill=INK)
     d.text((x+w, y-40), val, font=F[24], fill=INK, anchor='ra')
-    d.rounded_rectangle([x-4, y-4, x+w+4, y+h+4], 8, fill=(4,8,28), outline=(200,210,240), width=2)
+    h = max(10, h//2); y += 8
+    d.rectangle([x-2, y-2, x+w+2, y+h+2], fill=(4,8,24), outline=(120,135,175), width=1)
     fw = int(w*max(0, min(1, frac)))
-    if fw > 2:
-        d.rounded_rectangle([x, y, x+fw, y+h], 6, fill=col)
-        d.rectangle([x+4, y+3, x+fw-4, y+h//3], fill=tuple(min(255, c+70) for c in col))
+    if fw > 2: d.rectangle([x, y, x+fw, y+h], fill=col)
 
 def header(d, sub):
     img = d._image; tw = H_DOC.width + H_QUEST.width - 30
@@ -174,25 +172,25 @@ def header(d, sub):
 def frame_screen(img, gimg, shake=0):
     big = gimg.resize((GW*SC, GH*SC), Image.NEAREST)
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([GX-18+shake, GY-18, GX+GW*SC+17+shake, GY+GH*SC+17], 16, fill=(10,20,78), outline=(236,240,255), width=5)
+    d.rounded_rectangle([GX-18+shake, GY-18, GX+GW*SC+17+shake, GY+GH*SC+17], 10, fill=(10,20,58), outline=(207,214,230), width=4)
     d.rectangle([GX-6+shake, GY-6, GX+GW*SC+5+shake, GY+GH*SC+5], fill=(0,0,0))
     img.paste(big, (GX+shake, GY))
 
 def lerp(a, b, k): return a + (b-a)*max(0, min(1, k))
 def ease(k): k = max(0, min(1, k)); return k*k*(3-2*k)
 
-SILVER = [(255,255,255), (205,214,232), (128,140,176)]
-GOLD = [(255,244,180), (243,193,64), (168,104,18)]
+SILVER = [(255,255,255), (214,221,236), (150,162,190)]
+GOLD = [(236,240,248), (176,188,214), (120,134,168)]   # muted steel instead of gold
 def grad_fill(size, stops):
     w, h = size; y = np.linspace(0, 1, h)[:, None]
     a, b, c = [np.array(x, float) for x in stops]
     col = np.where(y[..., None] < .5, a + (b-a)*(y[..., None]*2), b + (c-b)*(y[..., None]*2-1))
     return Image.fromarray(np.repeat(col, w, axis=1).astype(np.uint8), 'RGB')
 
-def grad_text(text, font, stops, glow=(70,140,255), pad=40):
+def grad_text(text, font, stops, glow=None, pad=40):
     bb = font.getbbox(text); w, h = bb[2]-bb[0]+pad*2, bb[3]-bb[1]+pad*2
     m = Image.new('L', (w, h)); ImageDraw.Draw(m).text((pad-bb[0], pad-bb[1]), text, font=font, fill=255)
-    ms = Image.new('L', (w, h)); ImageDraw.Draw(ms).text((pad-bb[0], pad-bb[1]), text, font=font, fill=255, stroke_width=4, stroke_fill=255)
+    ms = Image.new('L', (w, h)); ImageDraw.Draw(ms).text((pad-bb[0]+3, pad-bb[1]+4), text, font=font, fill=200)
     out = Image.new('RGBA', (w, h), (0,0,0,0))
     if glow:
         g = Image.new('RGBA', (w, h), glow + (0,)); g.putalpha(ms.filter(ImageFilter.GaussianBlur(14)).point(lambda v: min(255, v*2)))
@@ -204,9 +202,8 @@ def grad_text(text, font, stops, glow=(70,140,255), pad=40):
 def make_emblem(R=120):
     S = R*2 + 80; c = S//2; im = Image.new('RGBA', (S, S), (0,0,0,0))
     gl = Image.new('L', (S, S)); ImageDraw.Draw(gl).ellipse([c-R-10, c-R-10, c+R+10, c+R+10], fill=200)
-    g = Image.new('RGBA', (S, S), (70,140,255,0)); g.putalpha(gl.filter(ImageFilter.GaussianBlur(18))); im = Image.alpha_composite(im, g)
     d = ImageDraw.Draw(im)
-    d.ellipse([c-R, c-R, c+R, c+R], fill=(8,14,44), outline=(243,193,64), width=9)
+    d.ellipse([c-R, c-R, c+R, c+R], fill=(8,14,44), outline=(207,214,230), width=6)
     d.ellipse([c-R+18, c-R+18, c+R-18, c+R-18], outline=(120,140,190), width=2)
     # quill: goes behind the cap, tip pokes out bottom-left
     tip, end = np.array([c-R*.72, c+R*.78]), np.array([c+R*.78, c-R*.82])
@@ -218,7 +215,7 @@ def make_emblem(R=120):
     d.polygon(left + right[::-1], fill=(236,240,250), outline=(150,165,205))
     for k in np.linspace(.35, .95, 9):
         p = tip + u*L*k; d.line([tuple(p), tuple(p + n*20*math.sin(math.pi*(k-.28)/.72) - u*14)], fill=(170,185,220), width=2)
-    d.line([tuple(tip), tuple(end)], fill=(200,150,50), width=4)
+    d.line([tuple(tip), tuple(end)], fill=(170,180,205), width=4)
     d.polygon([tuple(tip), tuple(tip + u*22 + n*6), tuple(tip + u*22 - n*6)], fill=(20,20,30))
     # mortarboard
     cy = c - 6
@@ -226,14 +223,14 @@ def make_emblem(R=120):
     d.ellipse([c-34, cy+30, c+34, cy+52], fill=(22,26,44), outline=(150,165,205))
     d.polygon([(c-82, cy-4), (c, cy-40), (c+82, cy-4), (c, cy+30)], fill=(30,36,60), outline=(205,214,232))
     d.line([(c-82, cy-4), (c, cy+30), (c+82, cy-4)], fill=(205,214,232), width=3)
-    d.ellipse([c-6, cy-10, c+6, cy+2], fill=(243,193,64))
-    d.line([(c, cy-4), (c+60, cy+4), (c+60, cy+44)], fill=(243,193,64), width=4)
-    d.polygon([(c+54, cy+42), (c+66, cy+42), (c+70, cy+64), (c+50, cy+64)], fill=(243,193,64))
+    d.ellipse([c-6, cy-10, c+6, cy+2], fill=(190,200,222))
+    d.line([(c, cy-4), (c+60, cy+4), (c+60, cy+44)], fill=(190,200,222), width=4)
+    d.polygon([(c+54, cy+42), (c+66, cy+42), (c+70, cy+64), (c+50, cy+64)], fill=(190,200,222))
     return im
 
 EMBLEM = make_emblem()
-W_DOC, W_QUEST = grad_text('DOCTORAL', CZ(128), SILVER), grad_text('Q U E S T', CZ(84), GOLD, glow=(255,170,40))
-H_DOC, H_QUEST = grad_text('DOCTORAL', CZ(60), SILVER, pad=24), grad_text('QUEST', CZ(60), GOLD, glow=(255,170,40), pad=24)
+W_DOC, W_QUEST = grad_text('DOCTORAL', CZ(120), SILVER), grad_text('Q  U  E  S  T', CZ(56), GOLD)
+H_DOC, H_QUEST = grad_text('DOCTORAL', CZ(60), SILVER, pad=24), grad_text('QUEST', CZ(60), GOLD, glow=None, pad=24)
 
 def paste_c(img, layer, cx, cy, alpha=1.0):
     if alpha <= 0: return
@@ -243,7 +240,7 @@ def paste_c(img, layer, cx, cy, alpha=1.0):
 
 def orb(img, cx, cy, r, col, t=0):
     S = r*4; lay = Image.new('RGBA', (S, S), (0,0,0,0)); c = S//2
-    gl = Image.new('L', (S, S)); ImageDraw.Draw(gl).ellipse([c-r-6, c-r-6, c+r+6, c+r+6], fill=int(170 + 60*math.sin(t*5)))
+    gl = Image.new('L', (S, S)); ImageDraw.Draw(gl).ellipse([c-r-6, c-r-6, c+r+6, c+r+6], fill=90)
     g = Image.new('RGBA', (S, S), col + (0,)); g.putalpha(gl.filter(ImageFilter.GaussianBlur(r*.5))); lay = Image.alpha_composite(lay, g)
     yy, xx = np.mgrid[0:S, 0:S]; dd = np.hypot(xx-(c-r*.3), yy-(c-r*.35)) / (r*1.5)
     base = np.array(col, float); dark = base*.35; lite = np.array([255,255,255], float)
@@ -283,27 +280,22 @@ def battle_state(t):
     if t > LIMIT[0]: brk = lerp(1, 0, (t-LIMIT[0])/0.8)
     return me, max(0, boss), say, s0, hit, atb, brk
 
-BG = grad_fill((VW, VH), [(14,22,64), (6,10,34), (2,4,16)])
+BG = grad_fill((VW, VH), [(12,18,40), (5,8,20), (2,3,10)])
 STARS = [(rs.randint(0, VW), rs.randint(0, VH), rs.random()) for _ in range(140)]
 def render(t):
     img = BG.copy(); d = ImageDraw.Draw(img)
-    for x, y, p in STARS:
-        v = int(90 + 80*math.sin(t*2 + p*20)); d.rectangle([x, y, x+2, y+2], fill=(v, v, min(255, v+60)))
+
     if t < 3.5:                                   # ---- title
         paste_c(img, EMBLEM, VW//2, 520 - 30*(1-ease(t/1.0)), ease(t/0.9))
         paste_c(img, W_DOC, VW//2, 790, ease((t-0.4)/0.8))
         paste_c(img, W_QUEST, VW//2, 905, ease((t-0.7)/0.8))
         if t > 0.9:
-            k = ease((t-0.9)/0.6); w = int(170*k)
+            k = ease((t-0.9)/0.6); w = int(150*k)
             for sx in (-1, 1):
-                d.line([(VW//2 + sx*215, 905), (VW//2 + sx*(215+w), 905)], fill=(243,193,64), width=3)
-        if 0.6 < t < 1.6:                         # light sweep across the wordmark
-            x = int(lerp(-200, VW+200, (t-0.6)/1.0)); sw = Image.new('RGBA', (VW, VH), (0,0,0,0))
-            ImageDraw.Draw(sw).polygon([(x, 700), (x+60, 700), (x-20, 960), (x-80, 960)], fill=(255,255,255,90))
-            img.paste(sw, (0, 0), sw); d = ImageDraw.Draw(img)
-        if t > 1.2: d.text((VW//2, 1030), 'Chapter 1: The Proposal', font=CZ(46), fill=INK, anchor='mm')
+                d.line([(VW//2 + sx*230, 905), (VW//2 + sx*(230+w), 905)], fill=(150,162,190), width=2)
+        if t > 1.2: d.text((VW//2, 1030), 'Chapter 1: The Proposal', font=F[32], fill=MUTE, anchor='mm')
         spr(d, HERO, VW//2-50, 1120, 10)
-        if t > 1.8 and int(t*2.5) % 2: d.text((VW//2, 1400), '- PRESS START -', font=F[32], fill=(255,226,120), anchor='mm')
+        if t > 1.8: d.text((VW//2, 1400), 'PRESS START', font=F[24], fill=tuple(int(c*(0.55+0.45*math.sin(t*3)**2)) for c in INK), anchor='mm')
         return img
     if t < 9.0:                                   # ---- walk to gate 1
         header(d, 'Chapter 1: The Proposal')
@@ -334,37 +326,31 @@ def render(t):
         if hit:
             dmg = next(v for tt, k, v in BEV if tt == hit[0])
             pos = (GX+770, GY+200) if hit[1] == 'hitboss' else (GX+200, GY+280)
-            d.text((pos[0], pos[1] - int((t-hit[0])*120)), f'-{dmg}', font=F[56], fill=(255,255,255), anchor='mm', stroke_width=6, stroke_fill=(0,0,0))
-        if SUMMON[0] < t < SUMMON[1]:
-            a = math.sin(math.pi*(t-SUMMON[0])/(SUMMON[1]-SUMMON[0]))
-            lab = grad_text("PROMOTOR'S GUIDANCE", CZ(60), GOLD, glow=(255,170,40), pad=30)
-            paste_c(img, lab, VW//2, GY + 90, min(1, a*1.6))
-            if t > SUMMON[0] + 0.5: paste_c(img, grad_text('ATK x2', CZ(56), SILVER, pad=20), GX + 200, GY + 270 - int((t-SUMMON[0])*40), min(1, a*1.6)); d = ImageDraw.Draw(img)
-        if LIMIT[0] < t < LIMIT[1]:
-            a = min(1, (t-LIMIT[0])/0.2, (LIMIT[1]-t)/0.2)
-            ban = Image.new('RGBA', (VW, 150), (255,214,10, int(200*a))); img.paste(ban, (0, GY + 290), ban)
-            lab = grad_text('DEFEND THE CONTRIBUTION!', CZ(58), SILVER, glow=(70,140,255), pad=24)
-            paste_c(img, lab, VW//2 + int(lerp(300, 0, ease((t-LIMIT[0])/0.3))), GY + 365, a); d = ImageDraw.Draw(img)
-        if False: img = Image.blend(img, Image.new('RGB', (VW, VH), (255,248,220)), 0.55); d = ImageDraw.Draw(img)
+            d.text((pos[0], pos[1] - int((t-hit[0])*120)), f'-{dmg}', font=F[40], fill=(255,255,255), anchor='mm', stroke_width=5, stroke_fill=(0,0,0))
+        ability = "Promotor's Guidance" if SUMMON[0] < t < SUMMON[1] else 'Defend the Contribution' if LIMIT[0] < t < LIMIT[1] else ''
+        if ability:
+            tw = d.textlength(ability, font=F[32]); bx0 = int(VW//2 - tw/2 - 50)
+            box(d, (bx0, GY + 20, VW - bx0, GY + 104)); d.text((VW//2, GY + 62), ability, font=F[32], fill=INK, anchor='mm')
+            if SUMMON[0] + 0.5 < t < SUMMON[1]:
+                d.text((GX + 200, GY + 250 - int((t-SUMMON[0])*30)), 'ATK x2', font=F[32], fill=INK, anchor='mm', stroke_width=4, stroke_fill=(0,0,0))
         textbox(d, [typed(say, s0, t)], t)
         box(d, (40, 1420, VW-40, 1860))
         bar(d, 90, 1500, VW-180, 34, boss/100, RED, 'The Proposal Committee', f'{boss}')
         bar(d, 90, 1610, VW-180, 34, me/80, GRN, 'You  Lv 1', f'{me}/80')
         hw = (VW-180)//2 - 30
-        bar(d, 90, 1740, hw, 26, atb, (95,184,255), 'TIME', 'READY' if atb >= 1 else '')
-        bcol = (255,214,10) if brk >= 1 and int(t*10) % 2 else (255,140,40)
+        bar(d, 90, 1740, hw, 26, atb, BLUE, 'TIME', 'READY' if atb >= 1 else '')
+        bcol = (236,196,120)
         bar(d, 90 + hw + 60, 1740, hw, 26, brk, bcol, 'BREAKTHROUGH', 'MAX' if brk >= .999 else '')
-        if hit and hit[0] in (17.4, 18.0):
-            d.text((VW//2, GY + 600), 'CRITICAL!', font=F[56], fill=(255,226,120), anchor='mm', stroke_width=6, stroke_fill=(0,0,0))
+
         if t > 20.4 and int(t*14) % 2: img = Image.blend(img, Image.new('RGB', (VW, VH), (255,255,255)), 0.75)
         return img
     if t < 29.0:                                  # ---- stage clear with the photo
         k = ease((t-21.0)/0.8)
-        paste_c(img, grad_text('STAGE 1 CLEAR!', CZ(92), GOLD, glow=(255,170,40), pad=30), VW//2, 170, ease((t-21.0)/0.5)); d = ImageDraw.Draw(img)
+        paste_c(img, grad_text('Stage 1 Clear', CZ(84), SILVER, pad=30), VW//2, 170, ease((t-21.0)/0.5)); d = ImageDraw.Draw(img)
         pw = int(lerp(200, 1000, k)); ph = int(pw*PHOTO.height/PHOTO.width)
         ph_img = PHOTO.resize((pw, ph), Image.LANCZOS)
         px, py = (VW-pw)//2, 300 + (560-ph)//2
-        d.rounded_rectangle([px-18, py-18, px+pw+17, py+ph+17], 16, fill=(10,20,78), outline=(236,240,255), width=5)
+        d.rounded_rectangle([px-18, py-18, px+pw+17, py+ph+17], 10, fill=(10,20,58), outline=(207,214,230), width=4)
         img.paste(ph_img, (px, py))
         lines = []
         if t > 22.0: lines.append(typed('Proposal approved by the committee!', 22.0, t))
@@ -374,9 +360,9 @@ def render(t):
         lv = 4 if t > 24.2 else 1 + int(math.sqrt(xp/100))
         box(d, (40, 1420, VW-40, 1880))
         d.text((90, 1450), f'Lv {lv}', font=F[56], fill=INK)
-        if t > 24.2 and int(t*4) % 2: d.text((VW-90, 1470), 'LEVEL UP!', font=F[32], fill=GRN, anchor='ra')
+        if t > 24.2: d.text((VW-90, 1470), 'Level up', font=F[32], fill=GRN, anchor='ra')
         bar(d, 90, 1590, VW-180, 28, (xp % 900)/900 if lv < 4 else 0.33, GRN, 'Experience', f'+{xp} XP')
-        if t > 25.0: d.text((VW//2, 1660), 'Insight Orbs gained', font=F[24], fill=(255,226,120), anchor='mm')
+        if t > 25.0: d.text((VW//2, 1660), 'Insight Orbs gained', font=F[24], fill=MUTE, anchor='mm')
         for i, (nm, col) in enumerate([('Theory', (80,220,110)), ('Method', (80,160,255)), ('Mentor', (255,80,70))]):
             if t > 25.4 + i*0.5:
                 cx = 220 + i*320; k = ease((t-25.4-i*0.5)/0.3)
@@ -399,7 +385,7 @@ def render(t):
         lines = [typed('Stage 1 flag raised. Unlocked: SEMINAR HASIL, with a checkpoint at SHP 1.', 29.8, t)]
         textbox(d, lines, t)
         box(d, (40, 1420, VW-40, 1870))
-        d.text((90, 1460), 'Progress', font=F[32], fill=(255,226,120))
+        d.text((90, 1460), 'Progress', font=F[32], fill=INK)
         d.text((VW-90, 1470), '1 / 3', font=F[32], fill=GRN, anchor='ra')
         bar(d, 90, 1540, VW-180, 26, min(1, max(0, (t-31.0)/0.8))/3, GRN, '', '')
         rows = [('1. Seminar Proposal', 'CLEARED', GRN), ('2. Seminar Hasil', 'SHP 1 + SHP 2', YEL), ('3. Promosi Doktor', 'Final', RED), ('Side quest: Publikasi', 'In parallel', BLUE)]
@@ -412,8 +398,8 @@ def render(t):
     a = ease((t-36.0)/0.8)
     paste_c(img, EMBLEM.resize((200, 200), Image.LANCZOS), VW//2, 470, a)
     paste_c(img, grad_text('To be continued...', CZ(80), SILVER, pad=30), VW//2, 760, a); d = ImageDraw.Draw(img)
-    if t > 36.8: d.text((VW//2, 920), 'Next episode', font=F[32], fill=INK, anchor='mm')
-    if t > 37.3: paste_c(img, grad_text('Stage 2: Seminar Hasil', CZ(58), GOLD, glow=(255,170,40), pad=24), VW//2, 1010); d = ImageDraw.Draw(img)
+    if t > 36.8: d.text((VW//2, 920), 'Next episode', font=F[32], fill=MUTE, anchor='mm')
+    if t > 37.3: paste_c(img, grad_text('Stage 2: Seminar Hasil', CZ(56), SILVER, pad=24), VW//2, 1010); d = ImageDraw.Draw(img)
     spr(d, HERO, VW//2-40, 1160, 8)
     return img
 

@@ -4,53 +4,55 @@
 <meta name="claude:search" content="An original pixel-art role-playing game in a late-1990s JRPG style that turns a doctoral journey into a three-stage world map: proposal (cleared), results seminars with a checkpoint, and the final promotion, plus a publication side quest. Tick quests for XP, slot glowing Insight Orbs into your research gear, and fight time-bar boss battles against examiner panels with a summon and a breakthrough move. Blue gradient menu windows, a silver title logo and a stage-clear photo cutscene.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Barlow:wght@400;500;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a late-90s JRPG celebrating a real doctoral milestone (original design, no borrowed marks)
    IDEA the game's own cover logo, blue menu windows, orbs slotted into gear, time-bar battles
    PICTURE the pixel campus map / battle room in a silver frame, with the silver-and-blue logo above
    COLOUR night ground #05070f, menu blue gradient, silver ink, orb colours green/blue/yellow/red
-   TYPE Cinzel 900 for the logo and headings + Pixelify Sans for menus and text
+   TYPE Cinzel 700 for the logo and headings + Barlow for menus and text; restrained, no glows
    LAYOUT laptop: logo row, map + dialog left, character / gear / quests right; phone: stacked in that order */
-:root{color-scheme:dark;--bg:#05070f;--win1:#2b4bb8;--win2:#0b1652;--edge:#e6ebf7;--ink:#ffffff;--mute:#b9c4e8;--gold:#ffd86b;--red:#ff5d5d;--grn:#5ef08a;--blue:#6ec8ff;--yel:#ffe066}
+:root{color-scheme:dark;--bg:#04060c;--win1:#2c4c9e;--win2:#0a173f;--edge:#cfd6e6;--ink:#f4f6fb;--mute:#a9b5d3;--gold:#e9dcb0;--red:#ff5d5d;--grn:#5ef08a;--blue:#6ec8ff;--yel:#ffe066}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#142a6b 0%,var(--bg) 55%) fixed;color:var(--ink);font:17px/1.45 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,#0a1024,var(--bg) 40%) fixed;color:var(--ink);font:500 16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto;padding-block:10px 28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .head{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .logo{display:block;width:min(560px,100%);height:auto}
 .head p{margin:0;color:var(--mute);max-width:32ch}
 .head p b{color:var(--gold)}
 .game{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
-.win{background:linear-gradient(180deg,var(--win1),var(--win2));border:3px solid var(--edge);border-radius:8px;box-shadow:inset 0 0 0 2px #0a1240,0 0 0 2px #000;text-shadow:1px 1px 0 #000}
-.stage{position:relative;aspect-ratio:256/176;border:3px solid var(--edge);border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px #000,0 0 24px #2b4bb855;background:#000}
+.win{background:linear-gradient(165deg,var(--win1),var(--win2) 75%);border:2px solid var(--edge);border-radius:6px;box-shadow:0 0 0 1px #000,0 3px 0 #0008;text-shadow:1px 1px 0 #0009}
+.stage{position:relative;aspect-ratio:256/176;border:3px solid var(--edge);border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #000;background:#000}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.tag{position:absolute;transform:translate(-50%,-100%);font:600 13px/1 "Pixelify Sans",sans-serif;background:linear-gradient(180deg,#2b4bb8ee,#0b1652ee);border:2px solid var(--edge);border-radius:4px;padding:3px 6px;white-space:nowrap;pointer-events:none;text-shadow:1px 1px 0 #000}
+.tag{position:absolute;transform:translate(-50%,-100%);font:600 13px/1 Barlow,sans-serif;background:linear-gradient(165deg,#2c4c9ef0,#0a173ff0);border:1px solid var(--edge);border-radius:4px;padding:3px 6px;white-space:nowrap;pointer-events:none;text-shadow:1px 1px 0 #000}
 .tag.done{color:var(--grn)}.tag.cur{color:var(--gold)}.tag.lock{color:var(--mute)}
 .dlg{padding:12px 16px;font-size:16px;margin-top:14px;min-height:118px}
-.dlg h2{font:900 17px/1.3 Cinzel,serif;margin:0 0 8px;color:var(--gold);letter-spacing:.04em}
+.dlg h2{font:700 16px/1.3 Cinzel,serif;margin:0 0 8px;color:var(--ink);letter-spacing:.06em}
 .dlg p{margin:0 0 8px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
-button{font:600 16px "Pixelify Sans",sans-serif;color:#fff;background:linear-gradient(180deg,#3a5fd6,#14257a);border:2px solid var(--edge);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer;text-shadow:1px 1px 0 #000}
-button:hover{background:linear-gradient(180deg,#4f74ee,#1b3196)}
+button{font:500 16px Barlow,sans-serif;color:var(--ink);background:#ffffff0d;border:1px solid #cfd6e666;border-radius:4px;min-height:44px;padding:0 14px 0 26px;cursor:pointer;text-shadow:1px 1px 0 #0009;position:relative;text-align:left}
+button::before{content:'';position:absolute;left:10px;top:50%;width:0;height:0;border-left:7px solid transparent;border-top:5px solid transparent;border-bottom:5px solid transparent;transform:translateY(-50%)}
+button:hover:not(:disabled)::before,button:focus-visible::before{border-left-color:var(--ink)}
+button:hover:not(:disabled){background:#ffffff1f}
 button:active{transform:translateY(1px)}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-button.hot{background:linear-gradient(180deg,#ffe27a,#c98a12);color:#1a1200;text-shadow:none}
-button.brk{background:linear-gradient(180deg,#ff8a6a,#b3122a);animation:pulse .8s infinite alternate}
-@keyframes pulse{to{box-shadow:0 0 14px #ff5d5d}}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+button.hot{border-color:var(--gold);color:var(--gold)}
+button.brk{border-color:#f0c9a0;color:#ffe2c2;background:#ffb15d1a}
 button:disabled{opacity:.4;cursor:not-allowed}
 .pad{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
 .pad .dir{display:flex;gap:8px}
-.pad .dir button{width:56px}
+.pad .dir button{width:56px;padding:0;text-align:center}
+.pad .dir button::before{display:none}
 .hint{color:var(--mute);font-size:14px}
 .side{display:grid;gap:14px}
 .card{padding:14px}
-.card h3{font:900 15px/1.3 Cinzel,serif;margin:0 0 10px;color:var(--gold);letter-spacing:.04em}
+.card h3{font:700 14px/1.3 Cinzel,serif;margin:0 0 10px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
 .who{display:flex;gap:12px;align-items:center}
 .who canvas{width:56px;height:76px;image-rendering:pixelated;background:#08103a;border:2px solid var(--edge);border-radius:4px;flex:none}
-.lv{font:900 24px Cinzel,serif}
-.bar{height:12px;background:#050a2a;border:2px solid #8fa0d8;border-radius:3px;margin-top:6px;overflow:hidden}
+.lv{font:600 24px Barlow,sans-serif}
+.bar{height:8px;background:#050a2a;border:1px solid #8fa0d8aa;border-radius:2px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#2fd06a,var(--grn))}
 .stats{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;margin-top:12px;font-size:15px}
 .stats .bar{margin:0;height:10px}.stats .bar i{background:linear-gradient(90deg,#3a8ee0,var(--blue))}
@@ -60,17 +62,17 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .gear .lbl{font-size:14px;color:var(--mute);margin-right:10px;white-space:nowrap}
 .sock{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#050a2a 55%,#8fa0d8 57%,#3b4c8a 70%);display:grid;place-items:center;flex:none}
 .link{width:16px;height:6px;background:#8fa0d8;flex:none}
-.orb{width:26px;height:26px;border-radius:50%;box-shadow:0 0 10px var(--c),inset -4px -5px 8px rgba(0,0,0,.45),inset 3px 3px 5px rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--c) 30%,var(--d) 100%)}
+.orb{width:24px;height:24px;border-radius:50%;box-shadow:0 0 3px var(--c),inset -4px -5px 8px rgba(0,0,0,.45),inset 3px 3px 5px rgba(255,255,255,.7);background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--c) 30%,var(--d) 100%)}
 .orbs{display:grid;gap:6px}
-.orbs button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;min-height:52px;padding:6px 10px;background:linear-gradient(180deg,#1d3592,#0b1652)}
-.orbs button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.orbs button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;min-height:52px;padding:6px 10px 6px 26px}
+.orbs button[aria-pressed=true]{border-color:var(--ink);background:#ffffff1a}
 .orbs small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
-.orbs .st{color:var(--gold);font-size:13px;white-space:nowrap}
+.orbs .st{color:var(--mute);font-size:13px;white-space:nowrap}
 .quests{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .quests label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:4px 0}
-.quests input{appearance:none;width:22px;height:22px;flex:none;border:2px solid var(--edge);border-radius:4px;background:#050a2a;margin-top:1px;cursor:pointer}
+.quests input{appearance:none;width:20px;height:20px;flex:none;border:1px solid var(--edge);border-radius:4px;background:#050a2a;margin-top:1px;cursor:pointer}
 .quests input:checked{background:radial-gradient(circle,var(--grn) 45%,#050a2a 50%)}
-.quests input:focus-visible{outline:3px solid var(--gold)}
+.quests input:focus-visible{outline:2px solid var(--ink)}
 .quests .xp{margin-left:auto;color:var(--gold);font-size:14px;white-space:nowrap}
 .done-t{color:var(--mute);text-decoration:line-through}
 .hp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin-bottom:8px;font-size:15px}
@@ -81,7 +83,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .scene{position:fixed;inset:0;background:#02040ccc;display:grid;place-items:center;padding:16px;z-index:5}
 .scene .box{max-width:640px;width:100%;padding:16px;max-height:94%;overflow:auto}
 .scene img{display:block;width:100%;border:2px solid var(--edge);border-radius:4px}
-.scene h2{font:900 clamp(22px,4.4vw,34px)/1.2 Cinzel,serif;color:var(--gold);margin:14px 0 6px;letter-spacing:.04em}
+.scene h2{font:700 clamp(22px,4.4vw,32px)/1.2 Cinzel,serif;color:var(--ink);margin:14px 0 6px;letter-spacing:.06em}
 .scene ul{margin:8px 0 14px;padding-left:20px}
 .blink{animation:b 1s steps(2) infinite}
 @keyframes b{50%{opacity:0}}
@@ -98,16 +100,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
         <radialGradient id="glow"><stop offset="0" stop-color="#6ec8ff" stop-opacity=".9"/><stop offset="1" stop-color="#2b4bb8" stop-opacity="0"/></radialGradient>
         <filter id="blur"><feGaussianBlur stdDeviation="3"/></filter>
       </defs>
-      <circle cx="60" cy="60" r="56" fill="url(#glow)"/>
-      <circle cx="60" cy="60" r="40" fill="#0b1652" stroke="url(#silver)" stroke-width="4"/>
+            <circle cx="60" cy="60" r="40" fill="#0b1652" stroke="url(#silver)" stroke-width="4"/>
       <polygon points="60,36 92,50 60,64 28,50" fill="#10163a" stroke="#e6ebf7" stroke-width="2.5"/>
       <path d="M42 56v12c0 6 36 6 36 0V56" fill="#10163a" stroke="#e6ebf7" stroke-width="2.5"/>
-      <path d="M86 52v16" stroke="#ffd86b" stroke-width="3"/><circle cx="86" cy="70" r="3.5" fill="#ffd86b"/>
-      <path d="M30 96 L94 22" stroke="#ffd86b" stroke-width="3"/>
-      <path d="M94 22c-4 14-12 22-24 26 6-10 14-20 24-26z" fill="#fff" stroke="#ffd86b" stroke-width="1.5"/>
-      <text x="128" y="66" font-family="Cinzel,serif" font-weight="900" font-size="46" fill="#6ec8ff" filter="url(#blur)" letter-spacing="2">DOCTORAL</text>
-      <text x="128" y="66" font-family="Cinzel,serif" font-weight="900" font-size="46" fill="url(#silver)" stroke="#0b1652" stroke-width="1" letter-spacing="2">DOCTORAL</text>
-      <text x="130" y="104" font-family="Cinzel,serif" font-weight="700" font-size="30" fill="#ffd86b" letter-spacing="14">QUEST</text>
+      <path d="M86 52v16" stroke="#c9d1e3" stroke-width="3"/><circle cx="86" cy="70" r="3.5" fill="#c9d1e3"/>
+      <path d="M30 96 L94 22" stroke="#c9d1e3" stroke-width="3"/>
+      <path d="M94 22c-4 14-12 22-24 26 6-10 14-20 24-26z" fill="#fff" stroke="#c9d1e3" stroke-width="1.5"/>
+            <text x="128" y="66" font-family="Cinzel,serif" font-weight="700" font-size="46" fill="url(#silver)" letter-spacing="2">DOCTORAL</text>
+      <text x="130" y="104" font-family="Cinzel,serif" font-weight="600" font-size="26" fill="#9fb0d0" letter-spacing="16">QUEST</text>
       <path d="M300 96h240" stroke="url(#silver)" stroke-width="2"/>
     </svg>
     <p>Chapter 1 complete. <b>Stage 1 of 3</b> cleared, next up: Seminar Hasil.</p>
@@ -244,9 +244,9 @@ function drawBattle(t){
   g.fillStyle='#6b4b2a';g.fillRect(118,108,136,14);g.fillStyle='#8a6237';g.fillRect(118,108,136,3);
   const hit=B&&B.flash>t;[[16,'#c79a3a'],[64,'#1f2f55']].forEach(([x,c],k)=>{const yy=92+((t/450+k)|0)%2;g.fillStyle=c;g.fillRect(x,yy+12,14,22);g.fillStyle='#e3a979';g.fillRect(x+3,yy,9,10);g.fillStyle='#16161c';g.fillRect(x+3,yy-1,9,3);g.fillStyle='#0a0a0a';g.fillRect(x+4,yy+4,2,1);g.fillRect(x+9,yy+4,2,1);g.fillStyle='#222';g.fillRect(x+3,yy+34,3,6);g.fillRect(x+9,yy+34,3,6)});spr(g,HERO,34,90+((t/500|0)%2),3);
   if(hit){g.fillStyle='rgba(255,93,93,.35)';g.fillRect(118,70,136,52)}
-  if(B&&B.sumT&&t-B.sumT<1400){const k=(t-B.sumT)/1400,hx=50,hy=110;g.save();g.globalAlpha=(1-k)*.8;g.fillStyle='#ffd86b';for(let a=0;a<10;a++){const an=-Math.PI/2+(a-4.5)*.12;g.beginPath();g.moveTo(hx-6+a*1.3,hy+20);g.lineTo(hx+Math.cos(an)*160,hy+Math.sin(an)*160);g.lineTo(hx+Math.cos(an+.05)*160,hy+Math.sin(an+.05)*160);g.fill()}
+  if(B&&B.sumT&&t-B.sumT<1400){const k=(t-B.sumT)/1400,hx=50,hy=110;g.save();g.globalAlpha=(1-k)*.35;g.fillStyle='#fff3d0';for(let a=0;a<10;a++){const an=-Math.PI/2+(a-4.5)*.12;g.beginPath();g.moveTo(hx-6+a*1.3,hy+20);g.lineTo(hx+Math.cos(an)*160,hy+Math.sin(an)*160);g.lineTo(hx+Math.cos(an+.05)*160,hy+Math.sin(an+.05)*160);g.fill()}
     g.globalAlpha=1-k;g.strokeStyle='#ffe9a0';g.lineWidth=2;g.beginPath();g.ellipse(hx,hy+22,16+k*20,5+k*6,0,0,Math.PI*2);g.stroke();g.restore();
-    g.font='bold 11px "Pixelify Sans",sans-serif';g.lineWidth=3;g.strokeStyle='#000';const ty=hy-38-k*10;g.strokeText('ATK x2',hx-18,ty);g.fillStyle='#ffd86b';g.fillText('ATK x2',hx-18,ty)}
+    g.font='bold 11px "Pixelify Sans",sans-serif';g.lineWidth=3;g.strokeStyle='#000';const ty=hy-38-k*10;g.strokeText('ATK x2',hx-18,ty);g.fillStyle='#fff';g.fillText('ATK x2',hx-18,ty)}
   if(B)B.nums=B.nums.filter(n=>t-n.t<900);
   if(B)B.nums.forEach(n=>{const k=(t-n.t)/900;g.font='bold 16px "Pixelify Sans",sans-serif';g.lineWidth=3;g.strokeStyle='#000';const y=n.y-k*24;g.strokeText(n.v,n.x,y);g.fillStyle=n.col;g.fillText(n.v,n.x,y)});
 }
@@ -331,7 +331,7 @@ function act(k){
   if(!B||B.atb<1||B.over)return;B.atb=0;
   if(k==='atk')hitBoss(Math.round(rr(eq('theory')?[16,24]:[10,16])),eq('theory')?'You cite the theory!':'You argue your point.');
   else if(k==='rob'){B.guard=true;hitBoss(rr([12,16]),'Robustness check holds up! Guard up,')}
-  else if(k==='sum'){B.summoned=true;B.boost=true;B.sumT=performance.now();B.php=Math.min(B.pmax,B.php+20);B.atb=1;num(20,52,80,'#5ef08a');B.log='Your promotor nods: "Your argument, your call. Go." Your next move hits twice as hard!'}
+  else if(k==='sum'){B.summoned=true;B.boost=true;B.sumT=performance.now();B.php=Math.min(B.pmax,B.php+20);B.atb=1;B.log='Your promotor nods: "Your argument, your call. Go." Your next move hits twice as hard!'}
   else if(k==='brk'){B.brk=0;hitBoss(rr([46,56]),'DEFEND THE CONTRIBUTION!')}
   else if(k==='cof'){B.coffee--;B.php=Math.min(B.pmax,B.php+28);num(28,52,80,'#5ef08a');B.log='A strong kopi. +28 HP.'}
   bui();
