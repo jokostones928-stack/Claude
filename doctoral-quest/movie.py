@@ -441,24 +441,9 @@ def seq(notes, bpm, kind='sq', vol=.15, duty=.5):
 def put(buf, x, at):
     i = int(at*SR); j = min(len(buf), i+len(x)); buf[i:j] += x[:j-i]
 audio = np.zeros(int(SR*(DUR+1)))
-# title + map theme (calm, C major)
-mel = [(72,.5),(76,.5),(79,.5),(84,1),(83,.5),(79,.5),(76,1),(74,.5),(77,.5),(81,.5),(79,1.5)]
-bass = [(48,1),(55,1),(52,1),(55,1),(50,1),(57,1),(55,2)]
-m1, b1 = seq(mel, 132, vol=.10, duty=.25), seq(bass, 132, 'tri', .22)
-for k in range(2): put(audio, m1, 0.2 + k*len(m1)/SR); put(audio, b1, 0.2 + k*len(b1)/SR)
-# battle theme (A minor, driving)
-bm = [(69,.25),(72,.25),(76,.25),(72,.25),(69,.25),(72,.25),(77,.25),(76,.25),(74,.25),(71,.25),(67,.25),(71,.25),(74,.25),(76,.25),(77,.25),(76,.25)]
-bb = [(45,.5),(45,.5),(45,.5),(45,.5),(41,.5),(41,.5),(43,.5),(43,.5)]
-m2, b2 = seq(bm, 168, vol=.09, duty=.5), seq(bb, 168, 'tri', .25)
-t = 9.0
-while t < 20.6: put(audio, m2, t); put(audio, b2, t); t += len(m2)/SR
-# victory fanfare + calm outro
-fan = [(72,.25),(72,.25),(72,.25),(72,.75),(68,.75),(70,.75),(72,.5),(70,.25),(72,1.5)]
-put(audio, seq(fan, 150, vol=.14, duty=.25), 21.0); put(audio, seq([(48,1.5),(44,1.5),(46,1.5),(48,2)], 150, 'tri', .25), 21.0)
+# no background music: sound effects only
 lvl = [(72,.15),(76,.15),(79,.15),(84,.15),(88,.15),(91,.6)]
 put(audio, seq(lvl, 120, vol=.12, duty=.25), 24.2)
-for k in range(2): put(audio, m1, 26.5 + k*len(m1)/SR); put(audio, b1, 26.5 + k*len(b1)/SR)
-put(audio, seq([(79,.5),(76,.5),(72,.5),(67,1),(72,2)], 100, vol=.12, duty=.25), 36.2)
 # sfx: hits, start, flashes
 noise = lambda dur, vol: np.random.default_rng(1).uniform(-1, 1, int(SR*dur))*np.linspace(1, 0, int(SR*dur))*vol
 for tt, k, v in HITS: put(audio, noise(.25, .35), tt); put(audio, seq([(60 if k == 'hitme' else 84, .1), (55 if k == 'hitme' else 79, .1)], 120, vol=.15), tt)

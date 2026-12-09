@@ -1,13 +1,13 @@
 # Doctoral Quest
 
-The dissertation journey as a pixel RPG in a late-90s JRPG style. All the art, the logo and the music are original.
+The dissertation journey as a pixel RPG in a late-90s JRPG style. All the art, the logo and the sound effects are original.
 
 ## Contents
 
 | File | What it is |
 |---|---|
 | `index.html` | The playable game, in a single file. Open it in a browser. |
-| `movie.py` | Renders the movie `doctoral-quest-chapter1.mp4` (1080x1920, 40 s, with chiptune music). |
+| `movie.py` | Renders the movie `doctoral-quest-chapter1.mp4` (1080x1920, 40 s, sound effects only, no music). |
 | `stage1.jpg` | The photo from the proposal seminar, shown in the game and the movie. |
 | `fonts/` | Press Start 2P, Pixelify Sans and Cinzel (SIL Open Font License). |
 
@@ -34,7 +34,7 @@ This folder contains "Doctoral Quest", a pixel RPG about my doctoral studies at 
 - index.html = the playable game (canvas 256x176, pixelated; blue-gradient JRPG windows;
   Cinzel + Pixelify fonts; progress in localStorage key "dq4").
 - movie.py = renders a vertical 1080x1920 movie with PIL + numpy + ffmpeg,
-  with a chiptune soundtrack synthesized in numpy.
+  with sound effects only (no music), synthesized in numpy.
 
 Game structure (keep it simple, don't add stages):
 1. Seminar Proposal (CLEARED) - boss: The Proposal Committee (5 examiners)
@@ -46,7 +46,7 @@ Data (yellow), Mentor (red). The promotor only gives guidance (buff ATK x2);
 the main hits always come from me ("Defend the Contribution!"), so I don't look weak.
 Battle: TIME bar + BREAKTHROUGH gauge.
 
-Rules: all art, the logo and the music must be original (do not copy assets
+Rules: all art, the logo and the sound effects must be original (do not copy assets
 from Final Fantasy or any other game). Keep index.html as a single file.
 
 Task: [WRITE WHAT YOU WANT HERE, for example:]
