@@ -42,8 +42,8 @@ Game structure (keep it simple, don't add stages):
 3. Promosi Doktor (final; includes ujian tertutup) - boss: The Promotion Committee
 Side quest: Publikasi (runs in parallel, not a gate).
 Party: Promotor and Co-promotor. Insight Orbs: Theory (green), Method (blue),
-Data (yellow), Mentor (red). The promotor only gives guidance (buff ATK x2);
-the main hits always come from me ("Defend the Contribution!"), so I don't look weak.
+Data (yellow), Focus (red, "Deep Focus": my own ATK x2 buff). The promotor and
+co-promotor only stand in the party; they never attack or buff. Every hit comes from me.
 Battle: TIME bar + BREAKTHROUGH gauge.
 
 Rules: all art, the logo and the sound effects must be original (do not copy assets

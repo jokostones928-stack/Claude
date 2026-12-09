@@ -106,10 +106,6 @@ def battle(t, flash, shake, nod):
     if SUMMON[0] < t < SUMMON[1]:
         k = (t - SUMMON[0]) / (SUMMON[1] - SUMMON[0]); al = math.sin(math.pi*k)
         ov = Image.new('RGBA', (GW, GH), (0,0,0,0)); od = ImageDraw.Draw(ov)
-        for j in range(7):
-            x = 38 + j*4; od.polygon([(x-2+j, 0), (x+6+j, 0), (x+3, 130), (x+1, 130)], fill=(255,240,200, int(60*al)))
-        for ax in (16, 64):                      # promotor & co-promotor glow
-            od.rectangle([ax-3, 88, ax+16, 136], outline=(255,230,140, int(255*al)), width=2)
         r = int(10 + 24*k); od.ellipse([49-r, 128-r//3, 49+r, 128+r//3], outline=(255,240,170, int(255*al)), width=2)
         for j in range(8):                       # sparkles rising
             sx = 36 + (j*13) % 30; sy = int(132 - ((t*60 + j*17) % 50)); od.rectangle([sx, sy, sx+1, sy+1], fill=(255,255,220, int(255*al)))
@@ -258,7 +254,7 @@ BEV = [(9.0, 'say', 'The Proposal Committee appears! Five examiners take their s
        (11.8, 'say', 'Theory Orb glows... You cite the theory!'), (12.6, 'hitboss', 22),
        (13.2, 'say', '"How will you measure AI adoption?"'), (14.0, 'hitme', 14),
        (14.5, 'say', 'Breakthrough gauge is MAX!'),
-       (15.2, 'say', 'Promotor nods: "Your argument, your call. Go." ATK x2!'),
+       (15.2, 'say', 'You take a breath and focus. Your own argument, your own data. ATK x2!'),
        (16.6, 'say', 'You unleash: DEFEND THE CONTRIBUTION!'), (17.4, 'hitboss', 40), (18.0, 'hitboss', 38),
        (19.0, 'say', 'The committee approves the proposal!')]
 SUMMON, LIMIT = (15.2, 16.5), (16.6, 18.6)
@@ -327,7 +323,7 @@ def render(t):
             dmg = next(v for tt, k, v in BEV if tt == hit[0])
             pos = (GX+770, GY+200) if hit[1] == 'hitboss' else (GX+200, GY+280)
             d.text((pos[0], pos[1] - int((t-hit[0])*120)), f'-{dmg}', font=F[40], fill=(255,255,255), anchor='mm', stroke_width=5, stroke_fill=(0,0,0))
-        ability = "Promotor's Guidance" if SUMMON[0] < t < SUMMON[1] else 'Defend the Contribution' if LIMIT[0] < t < LIMIT[1] else ''
+        ability = 'Deep Focus' if SUMMON[0] < t < SUMMON[1] else 'Defend the Contribution' if LIMIT[0] < t < LIMIT[1] else ''
         if ability:
             tw = d.textlength(ability, font=F[32]); bx0 = int(VW//2 - tw/2 - 50)
             box(d, (bx0, GY + 20, VW - bx0, GY + 104)); d.text((VW//2, GY + 62), ability, font=F[32], fill=INK, anchor='mm')
@@ -363,7 +359,7 @@ def render(t):
         if t > 24.2: d.text((VW-90, 1470), 'Level up', font=F[32], fill=GRN, anchor='ra')
         bar(d, 90, 1590, VW-180, 28, (xp % 900)/900 if lv < 4 else 0.33, GRN, 'Experience', f'+{xp} XP')
         if t > 25.0: d.text((VW//2, 1660), 'Insight Orbs gained', font=F[24], fill=MUTE, anchor='mm')
-        for i, (nm, col) in enumerate([('Theory', (80,220,110)), ('Method', (80,160,255)), ('Mentor', (255,80,70))]):
+        for i, (nm, col) in enumerate([('Theory', (80,220,110)), ('Method', (80,160,255)), ('Focus', (255,80,70))]):
             if t > 25.4 + i*0.5:
                 cx = 220 + i*320; k = ease((t-25.4-i*0.5)/0.3)
                 orb(img, cx, 1745, int(36*k)+2, col, t); d = ImageDraw.Draw(img)

@@ -292,7 +292,7 @@ const ORBS=[
  {id:'theory',n:'Theory Orb',c:'#5ef08a',d:'#0b6b2c',fx:'Attack becomes "Cite the Theory" (+40% damage)'},
  {id:'method',n:'Method Orb',c:'#6ec8ff',d:'#0b3f8a',fx:'Unlocks "Robustness Check": damage and guard up'},
  {id:'data',n:'Data Orb',c:'#ffe066',d:'#8a6a0b',fx:'+30 max HP from a solid dataset',need:'1-0',needT:'Earn it: collect and code the data'},
- {id:'summon',n:'Mentor Orb: Promotor\'s Guidance',c:'#ff6b6b',d:'#8a0b1e',fx:'Once per battle: your next move hits twice as hard, +20 HP, and you can act again at once'}
+ {id:'summon',n:'Focus Orb: Deep Focus',c:'#ff6b6b',d:'#8a0b1e',fx:'Once per battle: your next move hits twice as hard, +20 HP, and you can act again at once'}
 ];
 const has=o=>!o.need||S.done[o.need];
 const eq=id=>S.slots.includes(id);
@@ -308,7 +308,7 @@ const rr=([a,b])=>a+Math.floor(Math.random()*(b-a+1));
 function cmds(){const c=[];
   c.push(eq('theory')?['atk','Cite the Theory']:['atk','Argue']);
   if(eq('method'))c.push(['rob','Robustness Check']);
-  if(eq('summon')&&!B.summoned)c.push(['sum','Promotor\'s Guidance']);
+  if(eq('summon')&&!B.summoned)c.push(['sum','Deep Focus']);
   c.push(['cof',`Coffee ×${B.coffee}`]);
   if(B.brk>=100)c.unshift(['brk','Defend the Contribution!']);
   return c}
@@ -331,7 +331,7 @@ function act(k){
   if(!B||B.atb<1||B.over)return;B.atb=0;
   if(k==='atk')hitBoss(Math.round(rr(eq('theory')?[16,24]:[10,16])),eq('theory')?'You cite the theory!':'You argue your point.');
   else if(k==='rob'){B.guard=true;hitBoss(rr([12,16]),'Robustness check holds up! Guard up,')}
-  else if(k==='sum'){B.summoned=true;B.boost=true;B.sumT=performance.now();B.php=Math.min(B.pmax,B.php+20);B.atb=1;B.log='Your promotor nods: "Your argument, your call. Go." Your next move hits twice as hard!'}
+  else if(k==='sum'){B.summoned=true;B.boost=true;B.sumT=performance.now();B.php=Math.min(B.pmax,B.php+20);B.atb=1;B.log='You take a breath and focus. Your next move hits twice as hard!'}
   else if(k==='brk'){B.brk=0;hitBoss(rr([46,56]),'DEFEND THE CONTRIBUTION!')}
   else if(k==='cof'){B.coffee--;B.php=Math.min(B.pmax,B.php+28);num(28,52,80,'#5ef08a');B.log='A strong kopi. +28 HP.'}
   bui();
@@ -350,7 +350,7 @@ function win(i){const first=!S.cleared.includes(i);mode='map';B=null;if(first){S
 function scene(i,first=true){
   const L=LV[i],next=LV[i+1],el=$('#scene');
   const photo=i===0?'<img src="stage1.jpg" alt="The candidate holding the approved proposal with the committee after the proposal defense">':'';
-  el.innerHTML=`<div class="box" role="dialog" aria-label="Stage clear">${photo}<h2>Stage ${i+1} clear!</h2><p>${L.n}: <b>${L.boss}</b> defeated.</p><ul>${i===0?'<li>Proposal approved by the committee</li><li>+1200 XP, level up to Lv 4</li><li>Orbs gained: Theory, Method, Mentor (Promotor\'s Guidance)</li><li>1 of 3 stages cleared</li>':'<li>+1000 XP</li>'}<li>Item get: ${L.reward}</li>${next?`<li>New stage unlocked: ${next.n}</li>`:'<li>Final title unlocked: Dr.</li>'}</ul><button id="cont">${next?'Continue the quest':'Celebrate'}</button></div>`;
+  el.innerHTML=`<div class="box" role="dialog" aria-label="Stage clear">${photo}<h2>Stage ${i+1} clear!</h2><p>${L.n}: <b>${L.boss}</b> defeated.</p><ul>${i===0?'<li>Proposal approved by the committee</li><li>+1200 XP, level up to Lv 4</li><li>Orbs gained: Theory, Method, Focus</li><li>1 of 3 stages cleared</li>':'<li>+1000 XP</li>'}<li>Item get: ${L.reward}</li>${next?`<li>New stage unlocked: ${next.n}</li>`:'<li>Final title unlocked: Dr.</li>'}</ul><button id="cont">${next?'Continue the quest':'Celebrate'}</button></div>`;
   el.hidden=false;$('#cont').focus();$('#cont').onclick=()=>{el.hidden=true;S.seen=true;save();talk()};
 }
 
