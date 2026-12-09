@@ -104,25 +104,18 @@ def battle(t, flash, shake, nod):
         d.rectangle([ax+3, yy+34, ax+5, yy+39], fill=(34,34,34)); d.rectangle([ax+9, yy+34, ax+11, yy+39], fill=(34,34,34))
     spr(d, HERO, 34 + (shake if not flash and shake else 0), 90 + int(t*2) % 2, 3)
     if SUMMON[0] < t < SUMMON[1]:
-        k = (t - SUMMON[0]) / (SUMMON[1] - SUMMON[0])
+        k = (t - SUMMON[0]) / (SUMMON[1] - SUMMON[0]); al = math.sin(math.pi*k)
         ov = Image.new('RGBA', (GW, GH), (0,0,0,0)); od = ImageDraw.Draw(ov)
-        for a in range(9):
-            ang = math.pi*(0.15 + 0.7*a/8) + t*.6; ln = 200
-            od.polygon([(128, -10), (128 + math.cos(ang)*ln - 6, -10 + math.sin(ang)*ln), (128 + math.cos(ang)*ln + 6, -10 + math.sin(ang)*ln)], fill=(255,214,90, int(110*math.sin(math.pi*k))))
+        for j in range(7):
+            x = 38 + j*4; od.polygon([(x-2+j, 0), (x+6+j, 0), (x+3, 130), (x+1, 130)], fill=(255,220,110, int(120*al)))
+        for ax in (16, 64):                      # promotor & co-promotor glow
+            od.rectangle([ax-3, 88, ax+16, 136], outline=(255,230,140, int(255*al)), width=2)
+        r = int(10 + 24*k); od.ellipse([49-r, 128-r//3, 49+r, 128+r//3], outline=(255,240,170, int(255*al)), width=2)
+        for j in range(8):                       # sparkles rising
+            sx = 36 + (j*13) % 30; sy = int(132 - ((t*60 + j*17) % 50)); od.rectangle([sx, sy, sx+1, sy+1], fill=(255,255,220, int(255*al)))
         im = Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB'); d = ImageDraw.Draw(im)
-        py = int(lerp(-60, 8, ease(k/0.4)))
-        ax = 108
-        d.ellipse([ax-14, py+50, ax+40, py+58], fill=(255,230,140))
-        d.rectangle([ax, py+18, ax+26, py+52], fill=(199,154,58)); d.rectangle([ax+5, py, ax+21, py+16], fill=(227,169,121))
-        d.rectangle([ax+5, py-2, ax+21, py+2], fill=(22,22,28)); d.rectangle([ax+8, py+7, ax+10, py+8], fill=(10,10,10)); d.rectangle([ax+16, py+7, ax+18, py+8], fill=(10,10,10))
-        d.rectangle([ax-6, py+20, ax, py+36], fill=(199,154,58)); d.rectangle([ax+26, py+10, ax+32, py+24], fill=(199,154,58))
-        d.rectangle([ax+28, py+2, ax+31, py+10], fill=(255,255,255))
-        if k > .6:
-            for j in range(6):
-                bx = int(lerp(ax+30, 150+j*20, (k-.6)/.4)); by = int(lerp(py+10, 95, (k-.6)/.4))
-                d.rectangle([bx-3, by-3, bx+3, by+3], fill=(255,240,160))
-    if LIMIT[0] < t < LIMIT[1]:
-        k = (t - LIMIT[0]) / (LIMIT[1] - LIMIT[0])
+    if LIMIT[0] + 0.4 < t < LIMIT[1]:
+        k = ((t - LIMIT[0] - 0.4) % 0.6) / 0.6
         for j in range(5):
             y0 = 96 + j*6; x1 = int(lerp(60, 260, min(1, k*1.6)))
             d.line([(60, y0), (x1, y0 - 10 + j*4)], fill=[(255,255,255),(255,214,10),(95,184,255)][j % 3], width=2)
@@ -268,10 +261,10 @@ BEV = [(9.0, 'say', 'The Proposal Committee appears! Five examiners take their s
        (11.8, 'say', 'Theory Orb glows... You cite the theory!'), (12.6, 'hitboss', 22),
        (13.2, 'say', '"How will you measure AI adoption?"'), (14.0, 'hitme', 14),
        (14.5, 'say', 'Breakthrough gauge is MAX!'),
-       (15.3, 'say', 'Summon Orb! SUMMON: PROMOTOR!'), (16.6, 'hitboss', 41),
-       (17.4, 'say', 'Limit move: DEFEND THE CONTRIBUTION!'), (18.2, 'hitboss', 37),
+       (15.2, 'say', 'Promotor nods: "Your argument, your call. Go." ATK x2!'),
+       (16.6, 'say', 'You unleash: DEFEND THE CONTRIBUTION!'), (17.4, 'hitboss', 40), (18.0, 'hitboss', 38),
        (19.0, 'say', 'The committee approves the proposal!')]
-SUMMON, LIMIT = (15.4, 17.0), (17.4, 18.5)
+SUMMON, LIMIT = (15.2, 16.5), (16.6, 18.6)
 HITS = [e for e in BEV if e[1] in ('hitme', 'hitboss')]
 
 def battle_state(t):
@@ -340,18 +333,19 @@ def render(t):
             ov = Image.new('RGB', (VW, VH), RED); img = Image.blend(img, ov, 0.18); d = ImageDraw.Draw(img)
         if hit:
             dmg = next(v for tt, k, v in BEV if tt == hit[0])
-            pos = (GX+770, GY+300) if hit[1] == 'hitboss' else (GX+200, GY+280)
+            pos = (GX+770, GY+200) if hit[1] == 'hitboss' else (GX+200, GY+280)
             d.text((pos[0], pos[1] - int((t-hit[0])*120)), f'-{dmg}', font=F[56], fill=(255,255,255), anchor='mm', stroke_width=6, stroke_fill=(0,0,0))
         if SUMMON[0] < t < SUMMON[1]:
             a = math.sin(math.pi*(t-SUMMON[0])/(SUMMON[1]-SUMMON[0]))
-            lab = grad_text('SUMMON: PROMOTOR', CZ(64), GOLD, glow=(255,170,40), pad=30)
-            paste_c(img, lab, VW//2, GY + 630, min(1, a*1.6)); d = ImageDraw.Draw(img)
+            lab = grad_text("PROMOTOR'S GUIDANCE", CZ(60), GOLD, glow=(255,170,40), pad=30)
+            paste_c(img, lab, VW//2, GY + 90, min(1, a*1.6))
+            if t > SUMMON[0] + 0.5: paste_c(img, grad_text('ATK x2', CZ(56), SILVER, pad=20), GX + 200, GY + 270 - int((t-SUMMON[0])*40), min(1, a*1.6)); d = ImageDraw.Draw(img)
         if LIMIT[0] < t < LIMIT[1]:
             a = min(1, (t-LIMIT[0])/0.2, (LIMIT[1]-t)/0.2)
             ban = Image.new('RGBA', (VW, 150), (255,214,10, int(200*a))); img.paste(ban, (0, GY + 290), ban)
             lab = grad_text('DEFEND THE CONTRIBUTION!', CZ(58), SILVER, glow=(70,140,255), pad=24)
             paste_c(img, lab, VW//2 + int(lerp(300, 0, ease((t-LIMIT[0])/0.3))), GY + 365, a); d = ImageDraw.Draw(img)
-        if 16.3 < t < 16.6: img = Image.blend(img, Image.new('RGB', (VW, VH), (255,248,220)), 0.55); d = ImageDraw.Draw(img)
+        if False: img = Image.blend(img, Image.new('RGB', (VW, VH), (255,248,220)), 0.55); d = ImageDraw.Draw(img)
         textbox(d, [typed(say, s0, t)], t)
         box(d, (40, 1420, VW-40, 1860))
         bar(d, 90, 1500, VW-180, 34, boss/100, RED, 'The Proposal Committee', f'{boss}')
@@ -360,7 +354,7 @@ def render(t):
         bar(d, 90, 1740, hw, 26, atb, (95,184,255), 'TIME', 'READY' if atb >= 1 else '')
         bcol = (255,214,10) if brk >= 1 and int(t*10) % 2 else (255,140,40)
         bar(d, 90 + hw + 60, 1740, hw, 26, brk, bcol, 'BREAKTHROUGH', 'MAX' if brk >= .999 else '')
-        if hit and hit[0] in (16.6, 18.2):
+        if hit and hit[0] in (17.4, 18.0):
             d.text((VW//2, GY + 600), 'CRITICAL!', font=F[56], fill=(255,226,120), anchor='mm', stroke_width=6, stroke_fill=(0,0,0))
         if t > 20.4 and int(t*14) % 2: img = Image.blend(img, Image.new('RGB', (VW, VH), (255,255,255)), 0.75)
         return img
@@ -383,7 +377,7 @@ def render(t):
         if t > 24.2 and int(t*4) % 2: d.text((VW-90, 1470), 'LEVEL UP!', font=F[32], fill=GRN, anchor='ra')
         bar(d, 90, 1590, VW-180, 28, (xp % 900)/900 if lv < 4 else 0.33, GRN, 'Experience', f'+{xp} XP')
         if t > 25.0: d.text((VW//2, 1660), 'Insight Orbs gained', font=F[24], fill=(255,226,120), anchor='mm')
-        for i, (nm, col) in enumerate([('Theory', (80,220,110)), ('Method', (80,160,255)), ('Summon: Promotor', (255,80,70))]):
+        for i, (nm, col) in enumerate([('Theory', (80,220,110)), ('Method', (80,160,255)), ('Mentor', (255,80,70))]):
             if t > 25.4 + i*0.5:
                 cx = 220 + i*320; k = ease((t-25.4-i*0.5)/0.3)
                 orb(img, cx, 1745, int(36*k)+2, col, t); d = ImageDraw.Draw(img)

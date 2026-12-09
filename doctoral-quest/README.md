@@ -42,8 +42,9 @@ Game structure (keep it simple, don't add stages):
 3. Promosi Doktor (final; includes ujian tertutup) - boss: The Promotion Committee
 Side quest: Publikasi (runs in parallel, not a gate).
 Party: Promotor and Co-promotor. Insight Orbs: Theory (green), Method (blue),
-Data (yellow), Summon: Promotor (red). Battle: TIME bar + BREAKTHROUGH gauge,
-special move "Defend the Contribution!".
+Data (yellow), Mentor (red). The promotor only gives guidance (buff ATK x2);
+the main hits always come from me ("Defend the Contribution!"), so I don't look weak.
+Battle: TIME bar + BREAKTHROUGH gauge.
 
 Rules: all art, the logo and the music must be original (do not copy assets
 from Final Fantasy or any other game). Keep index.html as a single file.
