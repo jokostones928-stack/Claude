@@ -99,7 +99,7 @@ COACH=[ # start, end, tone, text (values filled from measured data)
  (37.2,40.2,GOOD,lambda: f"Nah gitu! {P_(38.6)} — keep it up!"),
  (40.6,43.3,WARN,lambda: "Fokus! Batu besar, tangan siap"),
  (43.5,46.0,GOOD,lambda: f"{steps[int(43.5*FPS)]} langkah, {abs(elev[int(43.5*FPS)]):.0f} m turun. Mantap!"),
- (46.3,48.6,GOOD,lambda: "38K belum selesai. Jaga ritme, SiksoKonco!"),
+ (46.3,48.6,GOOD,lambda: "Puncak udah lewat, tinggal turun. Gas SiksoKonco!"),
 ]
 f_cl=F("Bold",12); f_ct=F("Bold",22)
 def draw_coach(img,t,i):
@@ -174,16 +174,16 @@ for i in range(N):
     draw_coach(img,t,i)
     # ---- slim bottom strip: profile + elev
     y0=H-92; glass(img,(16,y0,704,H-28),a=110); d=ImageDraw.Draw(img)
-    d.text((30,y0+10),"WELIRANG 38K",font=f_s,fill=ACC); d.text((30+d.textlength("WELIRANG 38K  ",font=f_s),y0+10),f"Elev {elev[i]:+.1f} m · {dist[i]:.0f} m",font=f_s,fill="white")
+    d.text((30,y0+10),"WELIRANG 38K",font=f_s,fill=ACC); d.text((30+d.textlength("WELIRANG 38K  ",font=f_s),y0+11),"Turunan Pondok Welirang → Putuk Lesung",font=f_t,fill="white")
+    d.text((230,y0+38),f"Elev {elev[i]:+.1f} m · {dist[i]:.0f} m",font=f_t,fill=(230,230,230))
     d.ellipse((30,y0+42,40,y0+52),fill=GOOD); d.text((46,y0+39),"pijakan aman",font=f_xs,fill=(220,220,220))
     d.ellipse((140,y0+42,150,y0+52),fill=WARN); d.text((156,y0+39),"hati-hati",font=f_xs,fill=(220,220,220))
-    px0,px1,py0,py1=470,690,y0+12,y0+52
+    px0,px1,py0,py1=520,690,y0+34,y0+56
     P=lambda j:(px0+dist[j]/total_d*(px1-px0), py0+elev[j]/emin*(py1-py0))
     idx=np.linspace(0,N-1,120).astype(int)
     for a_,b_ in zip(idx[:-1],idx[1:]):
         (xa_,ya_),(xb_,yb_)=P(a_),P(b_); d.line((xa_,ya_,xb_,yb_),fill=seg_at(a_/FPS)[6]+((255,) if a_<=i else (90,)),width=3)
     mx,my=P(i); d.ellipse((mx-5,my-5,mx+5,my+5),fill="white")
-    d.text((230,y0+39),"· pace & langkah diukur dari kamera · elevasi estimasi",font=f_xs,fill=(180,180,180))
     out=img.convert("RGB")
     if PREVIEW: out.save(f"{OUT}_{i}.jpg",quality=85)
     else: enc.stdin.write(out.tobytes())
