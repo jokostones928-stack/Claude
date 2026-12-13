@@ -84,6 +84,41 @@ GOOD=(80,230,140); WARN=(255,200,60); ACC=(255,94,58)
 dec = subprocess.Popen(["ffmpeg","-v","error","-i",SRC,"-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
 enc = None if PREVIEW else subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
     "-i",SRC,"-map","0:v","-map","1:a","-c:v","libx264","-preset","medium","-crf","20","-pix_fmt","yuv420p","-c:a","copy","-shortest","-movflags","+faststart",OUT],stdin=subprocess.PIPE)
+
+def P_(t): sec=1000/max(vs[min(NF-1,int(t*FPS))],0.3); return f"{int(sec//60)}:{int(sec%60):02d}"
+BLUE=(110,170,255); RED=(255,90,80)
+COACH=[ # start, end, tone, text (values filled from measured data)
+ (0.5,3.6,BLUE, lambda: "Gas! Langkah pendek, kaki ringan"),
+ (4.5,7.8,GOOD, lambda: f"Mantap! Pace {P_(5.5)} — keep the pace!"),
+ (11.0,14.0,WARN,lambda: "Batu licin di depan, tapak rata!"),
+ (14.6,17.6,WARN,lambda: f"Pace turun ke {P_(15.5)}… jangan kendor!"),
+ (18.0,21.0,WARN,lambda: "Undakan! Turun menyamping"),
+ (21.6,24.6,BLUE,lambda: "Ada pendaki, kasih jalan dulu ya"),
+ (25.2,28.2,GOOD,lambda: "Aman, gas lagi! Semangat!"),
+ (30.8,34.6,RED, lambda: f"Pace {P_(32)} /km… mau DNF lagi?"),
+ (37.2,40.2,GOOD,lambda: f"Nah gitu! {P_(38.6)} — keep it up!"),
+ (40.6,43.3,WARN,lambda: "Fokus! Batu besar, tangan siap"),
+ (43.5,46.0,GOOD,lambda: f"{steps[int(43.5*FPS)]} langkah, {abs(elev[int(43.5*FPS)]):.0f} m turun. Mantap!"),
+ (46.3,48.6,GOOD,lambda: "Finish kuat! Jangan berhenti sekarang"),
+]
+f_cl=F("Bold",12); f_ct=F("Bold",22)
+def draw_coach(img,t,i):
+    for st,en,tone,fn in COACH:
+        if not (st<=t<en): continue
+        txt=fn(); k=(t-st)*FPS; ke=(en-t)*FPS
+        a=min(1,k/7,ke/7); off=int((1-min(1,k/7))*-40)
+        d0=ImageDraw.Draw(img); tw=d0.textlength(txt,font=f_ct)
+        x0,y0=16+off,158; x1,y1=int(x0+tw+92),218
+        glass(img,(max(0,x0),y0,x1,y1),r=30,a=int(150*a))
+        ov=Image.new("RGBA",img.size,(0,0,0,0)); d=ImageDraw.Draw(ov)
+        cx,cy=x0+32,(y0+y1)//2
+        d.ellipse((cx-19,cy-19,cx+19,cy+19),fill=tone+(int(230*a),))
+        for b in range(4):   # talking voice bars
+            h=4+9*abs(np.sin(i*0.55+b*1.3)); bx=cx-9+b*6
+            d.rounded_rectangle((bx,cy-h,bx+3,cy+h),1,fill=(20,20,24,int(255*a)))
+        d.text((x0+62,y0+6),"COACH",font=f_cl,fill=tone+(int(255*a),))
+        d.text((x0+62,y0+22),txt,font=f_ct,fill=(255,255,255,int(255*a)))
+        img.alpha_composite(ov)
 DBG=[]; GOODT=float(sys.argv[5]) if len(sys.argv)>5 else 0.5; markers=[]; prevg=None; side=0; sid=0
 for i in range(N):
     raw=dec.stdout.read(W*H*3)
@@ -124,7 +159,7 @@ for i in range(N):
     # ---- slim top bar
     glass(img,(16,40,704,98)); d=ImageDraw.Draw(img)
     d.ellipse((32,62,44,74),fill=ACC if (i//15)%2==0 else (120,40,30))
-    c=cs[i]; sec=1000/max(vs[i],0.3); ptxt=f"{int(sec//60)}:{int(sec%60):02d}"
+    c=cs[i]; sec=1000/max(vs[i],0.3); ptxt=f"{int(sec//60)}:{int(sec%60):02d}" if t>=2.5 else "--:--"
     x=54
     for val,lab in [(f"{steps[i]}","langkah"),(f"{c:.0f}" if c else "--","spm"),(ptxt,"/km"),(f"{-s[3]}%","turunan est.")]:
         d.text((x,55),val,font=f_b,fill="white"); x+=d.textlength(val,font=f_b)+5
@@ -136,6 +171,7 @@ for i in range(N):
     xx=52+d.textlength(s[2],font=f_s)+10
     for k in range(5): d.rounded_rectangle((xx+k*12,121,xx+k*12+8,131),2,fill=s[6] if k<s[4] else (255,255,255,70))
     d.text((xx+72,118),s[5],font=f_t,fill=(230,230,230))
+    draw_coach(img,t,i)
     # ---- slim bottom strip: profile + elev
     y0=H-92; glass(img,(16,y0,704,H-28),a=110); d=ImageDraw.Draw(img)
     d.text((30,y0+10),f"Elev {elev[i]:+.1f} m · {dist[i]:.0f} m",font=f_s,fill="white")
