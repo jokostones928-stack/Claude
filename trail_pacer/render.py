@@ -55,6 +55,7 @@ GOOD=(80,230,140); WARN=(255,200,60); ACC=(255,94,58)
 dec = subprocess.Popen(["ffmpeg","-v","error","-i",SRC,"-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
 enc = None if PREVIEW else subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
     "-i",SRC,"-map","0:v","-map","1:a","-c:v","libx264","-preset","medium","-crf","20","-pix_fmt","yuv420p","-c:a","copy","-shortest","-movflags","+faststart",OUT],stdin=subprocess.PIPE)
+SC=[]; GOODT=float(sys.argv[5]) if len(sys.argv)>5 else 0.5; CNT=[]; markers=[]; prevg=None; side=0; sid=0
 for i in range(N):
     raw=dec.stdout.read(W*H*3)
     if len(raw)<W*H*3: break
