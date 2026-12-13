@@ -88,18 +88,18 @@ enc = None if PREVIEW else subprocess.Popen(["ffmpeg","-v","error","-y","-f","ra
 def P_(t): sec=1000/max(vs[min(NF-1,int(t*FPS))],0.3); return f"{int(sec//60)}:{int(sec%60):02d}"
 BLUE=(110,170,255); RED=(255,90,80)
 COACH=[ # start, end, tone, text (values filled from measured data)
- (0.5,3.6,BLUE, lambda: "Gas! Langkah pendek, kaki ringan"),
+ (0.5,3.6,BLUE, lambda: "Welirang 38K — gas terus SiksoKonco!"),
  (4.5,7.8,GOOD, lambda: f"Mantap! Pace {P_(5.5)} — keep the pace!"),
  (11.0,14.0,WARN,lambda: "Batu licin di depan, tapak rata!"),
  (14.6,17.6,WARN,lambda: f"Pace turun ke {P_(15.5)}… jangan kendor!"),
  (18.0,21.0,WARN,lambda: "Undakan! Turun menyamping"),
  (21.6,24.6,BLUE,lambda: "Ada pendaki, kasih jalan dulu ya"),
- (25.2,28.2,GOOD,lambda: "Aman, gas lagi! Semangat!"),
- (30.8,34.6,RED, lambda: f"Pace {P_(32)} /km… mau DNF lagi?"),
+ (25.2,28.2,GOOD,lambda: "Jalur kosong, gas terus SiksoKonco!"),
+ (30.8,34.6,RED, lambda: f"Pace {P_(32)} /km… mau DNF lagi di Welirang?"),
  (37.2,40.2,GOOD,lambda: f"Nah gitu! {P_(38.6)} — keep it up!"),
  (40.6,43.3,WARN,lambda: "Fokus! Batu besar, tangan siap"),
  (43.5,46.0,GOOD,lambda: f"{steps[int(43.5*FPS)]} langkah, {abs(elev[int(43.5*FPS)]):.0f} m turun. Mantap!"),
- (46.3,48.6,GOOD,lambda: "Finish kuat! Jangan berhenti sekarang"),
+ (46.3,48.6,GOOD,lambda: "38K belum selesai. Jaga ritme, SiksoKonco!"),
 ]
 f_cl=F("Bold",12); f_ct=F("Bold",22)
 def draw_coach(img,t,i):
@@ -116,7 +116,7 @@ def draw_coach(img,t,i):
         for b in range(4):   # talking voice bars
             h=4+9*abs(np.sin(i*0.55+b*1.3)); bx=cx-9+b*6
             d.rounded_rectangle((bx,cy-h,bx+3,cy+h),1,fill=(20,20,24,int(255*a)))
-        d.text((x0+62,y0+6),"COACH",font=f_cl,fill=tone+(int(255*a),))
+        d.text((x0+62,y0+6),"COACH · SIKSOKONCO",font=f_cl,fill=tone+(int(255*a),))
         d.text((x0+62,y0+22),txt,font=f_ct,fill=(255,255,255,int(255*a)))
         img.alpha_composite(ov)
 DBG=[]; GOODT=float(sys.argv[5]) if len(sys.argv)>5 else 0.5; markers=[]; prevg=None; side=0; sid=0
@@ -174,7 +174,7 @@ for i in range(N):
     draw_coach(img,t,i)
     # ---- slim bottom strip: profile + elev
     y0=H-92; glass(img,(16,y0,704,H-28),a=110); d=ImageDraw.Draw(img)
-    d.text((30,y0+10),f"Elev {elev[i]:+.1f} m · {dist[i]:.0f} m",font=f_s,fill="white")
+    d.text((30,y0+10),"WELIRANG 38K",font=f_s,fill=ACC); d.text((30+d.textlength("WELIRANG 38K  ",font=f_s),y0+10),f"Elev {elev[i]:+.1f} m · {dist[i]:.0f} m",font=f_s,fill="white")
     d.ellipse((30,y0+42,40,y0+52),fill=GOOD); d.text((46,y0+39),"pijakan aman",font=f_xs,fill=(220,220,220))
     d.ellipse((140,y0+42,150,y0+52),fill=WARN); d.text((156,y0+39),"hati-hati",font=f_xs,fill=(220,220,220))
     px0,px1,py0,py1=470,690,y0+12,y0+52
