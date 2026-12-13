@@ -15,20 +15,49 @@ SEG = [
  (45,99,"Jalan batu tersusun",-10,2,"Stabil · buka langkah",(120,200,140)),
 ]
 seg_at = lambda t: next(s for s in SEG if s[0]<=t<s[1])
-steps = np.zeros(N+5,int)
-for p in pk: steps[p:] += 1
-dist = steps*STEP_LEN
-grade = np.array([seg_at(i/FPS)[3] for i in range(N+5)])/100
-elev = np.concatenate([[0],np.cumsum(np.diff(dist)*grade[1:])])
-cs=[];prev=None
-for i in range(N+5):
-    lo=max(0,i-180); n=((pk>lo)&(pk<=i)).sum(); span=(i-lo)/FPS
-    c = n/span*60 if span>1.5 else None
-    if c is not None: prev = c if prev is None else prev*0.92+c*0.08
-    cs.append(prev if c is not None else None)
-total_d = dist[N-1]; emin = elev[:N].min()
-pkset = set(pk.tolist())
-
+from scipy.signal import butter, filtfilt, find_peaks
+Hs=np.load('homog.npy'); FL=np.load('flows.npy',allow_pickle=True); FE=np.load('feet.npy')
+NF=len(Hs)
+# steps: running-band camera bounce
+bb,aa=butter(2,[1.6/15,3.8/15],'band'); sg=filtfilt(bb,aa,m['dy'])
+pk,_=find_peaks(sg,distance=8,prominence=np.std(sg)*0.3)
+steps=np.zeros(NF+5,int)
+for p in pk: steps[p:]+=1
+cs=[]
+for i in range(NF+5):
+    lo=max(0,i-150); n=((pk>lo)&(pk<=i)).sum(); span=(i-lo)/FPS
+    cs.append(n/span*60 if span>2 else None)
+cs=[None if c is None else c for c in cs]
+csm=np.array([np.nan if c is None else c for c in cs]); 
+# ground speed from camera geometry (h=1.3 m, pitch 75 deg at bottom edge, 62 deg vertical FOV)
+def gd(y): phi=np.radians(75-(1-y/640)*62); return 1.3/np.tan(np.clip(phi,np.radians(3),None))
+v=np.full(NF,np.nan)
+for i,f in enumerate(FL):
+    if f is None or len(f)<10: continue
+    sel=f[:,1]>640*0.45
+    if sel.sum()>=6: v[i]=np.median(gd(f[sel,1])-gd(f[sel,3]))*FPS
+idx=np.arange(NF); ok=~np.isnan(v); v=np.interp(idx,idx[ok],v[ok]); v=np.clip(v,0,5)
+vs=np.convolve(np.pad(v,60,mode='edge'),np.ones(121)/121,'valid')   # 4 s centred mean
+dist=np.concatenate([[0],np.cumsum(v[1:]/FPS)]); dist=np.concatenate([dist,[dist[-1]]*5])
+grade=np.array([seg_at(i/FPS)[3] for i in range(NF+5)])/100
+elev=np.concatenate([[0],np.cumsum(np.diff(dist)*grade[1:])])
+total_d=dist[NF-1]; emin=elev[:NF].min(); N=NF
+# footholds: where the foot actually landed, propagated back through ground homographies
+red=FE[0]
+FH=[]
+for k,p in enumerate(pk):
+    x=360/2+(-35 if k%2==0 else 35); y=640*0.93
+    tr={p:(x,y)}; q=np.array([[[x,y]]],np.float32)
+    for j in range(p,max(0,p-75),-1):
+        try: q=cv2.perspectiveTransform(q,np.linalg.inv(Hs[j]))
+        except Exception: break
+        if not (0.18*640<q[0,0,1]<700 and -20<q[0,0,0]<380): break
+        tr[j-1]=tuple(q[0,0])
+    q=np.array([[[x,y]]],np.float32)
+    for j in range(p+1,min(NF,p+8)):
+        q=cv2.perspectiveTransform(q,Hs[j]); tr[j]=tuple(q[0,0])
+    FH.append(dict(id=k,side=k%2,land=p,tr=tr,first=min(tr)))
+print('steps',len(pk),'dist',round(total_d,1),'avg speed',round(total_d/(NF/FPS),2))
 def score_map(g):
     gf=g.astype(np.float32)
     mu=cv2.blur(gf,(11,11)); sd=np.sqrt(np.maximum(cv2.blur(gf*gf,(11,11))-mu*mu,0))
@@ -55,40 +84,21 @@ GOOD=(80,230,140); WARN=(255,200,60); ACC=(255,94,58)
 dec = subprocess.Popen(["ffmpeg","-v","error","-i",SRC,"-f","rawvideo","-pix_fmt","rgb24","-"],stdout=subprocess.PIPE)
 enc = None if PREVIEW else subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
     "-i",SRC,"-map","0:v","-map","1:a","-c:v","libx264","-preset","medium","-crf","20","-pix_fmt","yuv420p","-c:a","copy","-shortest","-movflags","+faststart",OUT],stdin=subprocess.PIPE)
-SC=[]; GOODT=float(sys.argv[5]) if len(sys.argv)>5 else 0.5; CNT=[]; markers=[]; prevg=None; side=0; sid=0
+DBG=[]; GOODT=float(sys.argv[5]) if len(sys.argv)>5 else 0.5; markers=[]; prevg=None; side=0; sid=0
 for i in range(N):
     raw=dec.stdout.read(W*H*3)
     if len(raw)<W*H*3: break
     fr=np.frombuffer(raw,np.uint8).reshape(H,W,3)
     g=cv2.cvtColor(cv2.resize(fr,(SW,SH)),cv2.COLOR_RGB2GRAY)
-    # move markers with the ground plane: homography from features in the lower 2/3
-    if prevg is not None and markers:
-        msk=np.zeros_like(prevg); msk[int(SH*0.3):,:]=255
-        f0=cv2.goodFeaturesToTrack(prevg,400,0.01,6,mask=msk)
-        Hm=None
-        if f0 is not None and len(f0)>12:
-            f1,st,_=cv2.calcOpticalFlowPyrLK(prevg,g,f0,None,winSize=(21,21),maxLevel=4)
-            okk=st.ravel()==1
-            if okk.sum()>12:
-                Hm,inl=cv2.findHomography(f0[okk],f1[okk],cv2.RANSAC,3.0)
-        keep=[]
-        for mk in markers:
-            mk['age']+=1
-            if Hm is not None:
-                q=cv2.perspectiveTransform(np.array([[[mk['x']/2,mk['y']/2]]],np.float32),Hm)[0,0]
-                if np.hypot(*(q-[mk['x']/2,mk['y']/2]))<60: mk['x'],mk['y']=q[0]*2,q[1]*2
-            if mk['y']<H+40 and mk['age']<FPS*5 and -40<mk['x']<W+40: keep.append(mk)
-        markers=keep
-    # spawn a new foothold on each detected step
-    if i in pkset or (i==0):
-        sm=score_map(g); y0,y1=int(SH*0.27),int(SH*0.38)
-        xa,xb=(int(SW*0.2),int(SW*0.5)) if side==0 else (int(SW*0.5),int(SW*0.8))
-        band=sm[y0:y1,xa:xb]; yy,xx=np.unravel_index(np.argmax(band),band.shape)
-        sc=band[yy,xx]
-        cx,cy=xa+xx,y0+yy; SC.append(sc)
-        markers.append(dict(x=cx*2,y=cy*2,side=side,age=0,good=sc>GOODT,id=sid)); sid+=1; side^=1
+    for fh in FH:
+        if i in fh['tr'] and 'good' not in fh:
+            x_,y_=fh['tr'][i]
+            if y_>=640*0.5 or i==fh['land']:
+                sm=score_map(g); xi,yi=int(np.clip(x_,0,359)),int(np.clip(y_,0,639))
+                fh['sc']=sm[max(0,yi-6):yi+7,max(0,xi-10):xi+11].mean(); fh['good']=fh['sc']>GOODT
+    markers=[dict(x=fh['tr'][i][0]*2,y=fh['tr'][i][1]*2,side=fh['side'],age=i-fh['first'],id=fh['id'],
+                  good=fh.get('good',None),landed=i>=fh['land']) for fh in FH if i in fh['tr']]
     prevg=g
-    CNT.append(len(markers))
     if PREVIEW and i not in PREVIEW: continue
     t=i/FPS; s=seg_at(t)
     img=Image.fromarray(fr).convert("RGBA")
@@ -101,11 +111,11 @@ for i in range(N):
         for k in range(1,n):
             if k%2: continue
             x=xa_+(xb_-xa_)*k/n; y=ya_+(yb_-ya_)*k/n; d.ellipse((x-2,y-2,x+2,y+2),fill=(255,255,255,190))
-    up=[mk for mk in vis if mk['y']<H*0.78 and 60<mk['x']<W-160]; NEXT=max(up,key=lambda mk:mk['y']) if up else None
+    up=[mk for mk in vis if not mk['landed'] and mk['y']<H*0.8 and 60<mk['x']<W-160]; NEXT=max(up,key=lambda mk:mk['y']) if up else None
     for mk in vis:
         x,y=mk['x'],mk['y']; r=16+44*np.clip((y/H-0.25)/0.7,0,1)
-        a=int(230*min(1,mk['age']/6)*(1 if y<H*0.85 else max(0,(H-y)/(H*0.15))))
-        col=(GOOD if mk['good'] else WARN)
+        a=int(235*min(1,mk['age']/6)*(0.45 if mk['landed'] else 1))
+        col=(255,255,255) if mk['good'] is None else (GOOD if mk['good'] else WARN)
         d.ellipse((x-r*1.5,y-r*0.65,x+r*1.5,y+r*0.65),fill=col+(int(a*0.22),))
         d.ellipse((x-r*1.5,y-r*0.65,x+r*1.5,y+r*0.65),outline=col+(a,),width=max(3,int(r/8)))
         foot(d,x,y-r*0.15,r*0.9,(255,255,255,int(a*0.9)),mk['side']==1)
@@ -114,10 +124,9 @@ for i in range(N):
     # ---- slim top bar
     glass(img,(16,40,704,98)); d=ImageDraw.Draw(img)
     d.ellipse((32,62,44,74),fill=ACC if (i//15)%2==0 else (120,40,30))
-    c=cs[i]; ptxt="--:--"
-    if c: sec=1000/(c/60*STEP_LEN); ptxt=f"{int(sec//60)}:{int(sec%60):02d}"
+    c=cs[i]; sec=1000/max(vs[i],0.3); ptxt=f"{int(sec//60)}:{int(sec%60):02d}"
     x=54
-    for val,lab in [(f"{steps[i]}","langkah"),(f"{c:.0f}" if c else "--","spm"),(ptxt,"/km est."),(f"{s[3]}%","tanjakan est.")]:
+    for val,lab in [(f"{steps[i]}","langkah"),(f"{c:.0f}" if c else "--","spm"),(ptxt,"/km"),(f"{-s[3]}%","turunan est.")]:
         d.text((x,55),val,font=f_b,fill="white"); x+=d.textlength(val,font=f_b)+5
         d.text((x,61),lab,font=f_t,fill=(210,210,210)); x+=d.textlength(lab,font=f_t)+20
     # terrain pill under it
@@ -138,9 +147,9 @@ for i in range(N):
     for a_,b_ in zip(idx[:-1],idx[1:]):
         (xa_,ya_),(xb_,yb_)=P(a_),P(b_); d.line((xa_,ya_,xb_,yb_),fill=seg_at(a_/FPS)[6]+((255,) if a_<=i else (90,)),width=3)
     mx,my=P(i); d.ellipse((mx-5,my-5,mx+5,my+5),fill="white")
-    d.text((230,y0+39),"· estimasi dari video, tanpa GPS",font=f_xs,fill=(180,180,180))
+    d.text((230,y0+39),"· pace & langkah diukur dari kamera · elevasi estimasi",font=f_xs,fill=(180,180,180))
     out=img.convert("RGB")
     if PREVIEW: out.save(f"{OUT}_{i}.jpg",quality=85)
     else: enc.stdin.write(out.tobytes())
 if enc: enc.stdin.close(); enc.wait()
-dec.kill(); print("done")
+dec.kill(); sc=[fh['sc'] for fh in FH if 'sc' in fh]; print('score pct',np.percentile(sc,[30,40,50]),'caution',np.mean([not fh.get('good',True) for fh in FH])); print('done')
