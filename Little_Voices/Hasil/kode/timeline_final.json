@@ -1,0 +1,931 @@
+{
+  "judul": "Little Voices",
+  "subjudul": "Sampai Pagi Dulu",
+  "fps": 24,
+  "lebar": 1080,
+  "tinggi": 1920,
+  "durasi_detik": 183.25,
+  "adegan": [
+    {
+      "adegan": 1,
+      "judul": "Little Voices",
+      "waktu_cerita": "23.17 · Sampai Pagi Dulu",
+      "ilustrasi": "Ilustrasi/01.jpg",
+      "referensi": "Carousel/Little_Voices_01.jpg",
+      "arahan": "Mulai di kios yang menyala di tengah hujan. Beri jeda sebelum pertanyaan pertama.",
+      "cue": [
+        {
+          "nomor": 1,
+          "mulai_ms": 0,
+          "akhir_ms": 3000,
+          "teks": "Kubisukan grup angkatanku selama delapan jam.",
+          "adegan": 1,
+          "baris": "Kubisukan grup angkatanku\nselama delapan jam."
+        },
+        {
+          "nomor": 2,
+          "mulai_ms": 3000,
+          "akhir_ms": 5667,
+          "teks": "Baru tiga detik, sudah ada yang bertanya lagi.",
+          "adegan": 1,
+          "baris": "Baru tiga detik, sudah\nada yang bertanya lagi."
+        },
+        {
+          "nomor": 3,
+          "mulai_ms": 5667,
+          "akhir_ms": 8000,
+          "teks": "“Kamu kapan?”",
+          "adegan": 1,
+          "baris": "“Kamu kapan?”"
+        }
+      ],
+      "mulai_frame": 0,
+      "akhir_frame": 216,
+      "mulai_ms": 0,
+      "akhir_ms": 9000
+    },
+    {
+      "adegan": 2,
+      "judul": "Dasi Biru",
+      "waktu_cerita": "11.42 · Siang tadi",
+      "ilustrasi": "Ilustrasi/02.jpg",
+      "referensi": "Carousel/Little_Voices_02.jpg",
+      "arahan": "Lompat ke siang hari. Perlihatkan senyum Dimas, lalu dasinya.",
+      "cue": [
+        {
+          "nomor": 4,
+          "mulai_ms": 9000,
+          "akhir_ms": 11042,
+          "teks": "Dimas mengirim foto sehabis sidang.",
+          "adegan": 2,
+          "baris": "Dimas mengirim foto\nsehabis sidang."
+        },
+        {
+          "nomor": 5,
+          "mulai_ms": 11042,
+          "akhir_ms": 12958,
+          "teks": "Senyumnya lebar. Dasinya miring.",
+          "adegan": 2,
+          "baris": "Senyumnya lebar.\nDasinya miring."
+        },
+        {
+          "nomor": 6,
+          "mulai_ms": 12958,
+          "akhir_ms": 14542,
+          "teks": "Kutelepon dia. Kami tertawa",
+          "adegan": 2,
+          "baris": "Kutelepon dia. Kami tertawa"
+        },
+        {
+          "nomor": 7,
+          "mulai_ms": 14542,
+          "akhir_ms": 16833,
+          "teks": "seolah hari itu kami berdua yang lulus.",
+          "adegan": 2,
+          "baris": "seolah hari itu kami\nberdua yang lulus."
+        },
+        {
+          "nomor": 8,
+          "mulai_ms": 16833,
+          "akhir_ms": 17875,
+          "teks": "Dasi itu punyaku.",
+          "adegan": 2,
+          "baris": "Dasi itu punyaku."
+        },
+        {
+          "nomor": 9,
+          "mulai_ms": 17875,
+          "akhir_ms": 20958,
+          "teks": "Kubeli dua tahun lalu untuk sidangku sendiri.",
+          "adegan": 2,
+          "baris": "Kubeli dua tahun lalu\nuntuk sidangku sendiri."
+        }
+      ],
+      "mulai_frame": 216,
+      "akhir_frame": 503,
+      "mulai_ms": 9000,
+      "akhir_ms": 20958
+    },
+    {
+      "adegan": 3,
+      "judul": "Tak Ada Pesan Baru",
+      "waktu_cerita": "23.18 · Di kios",
+      "ilustrasi": "Ilustrasi/03.jpg",
+      "referensi": "Carousel/Little_Voices_03.jpg",
+      "arahan": "Kembali ke malam. Dekatkan perhatian ke mata. Pertanyaan itu datang dari dalam kepala.",
+      "cue": [
+        {
+          "nomor": 10,
+          "mulai_ms": 20958,
+          "akhir_ms": 22208,
+          "teks": "Kubaca lagi isi grup.",
+          "adegan": 3,
+          "baris": "Kubaca lagi isi grup."
+        },
+        {
+          "nomor": 11,
+          "mulai_ms": 22208,
+          "akhir_ms": 24750,
+          "teks": "Tak seorang pun bertanya kapan aku menyusul.",
+          "adegan": 3,
+          "baris": "Tak seorang pun bertanya\nkapan aku menyusul."
+        },
+        {
+          "nomor": 12,
+          "mulai_ms": 24750,
+          "akhir_ms": 27333,
+          "teks": "“Dimas juga kerja sambil kuliah, kan?”",
+          "adegan": 3,
+          "baris": "“Dimas juga kerja\nsambil kuliah, kan?”"
+        },
+        {
+          "nomor": 13,
+          "mulai_ms": 27333,
+          "akhir_ms": 29250,
+          "teks": "“Terus, alasanmu apa lagi?”",
+          "adegan": 3,
+          "baris": "“Terus, alasanmu apa lagi?”"
+        },
+        {
+          "nomor": 14,
+          "mulai_ms": 29250,
+          "akhir_ms": 31250,
+          "teks": "Grup di kepalaku tak pernah tidur.",
+          "adegan": 3,
+          "baris": "Grup di kepalaku\ntak pernah tidur."
+        },
+        {
+          "nomor": 15,
+          "mulai_ms": 31250,
+          "akhir_ms": 33833,
+          "teks": "Semua anggotanya bersuara sepertiku.",
+          "adegan": 3,
+          "baris": "Semua anggotanya\nbersuara sepertiku."
+        }
+      ],
+      "mulai_frame": 503,
+      "akhir_frame": 812,
+      "mulai_ms": 20958,
+      "akhir_ms": 33833
+    },
+    {
+      "adegan": 4,
+      "judul": "Ratusan Nama",
+      "waktu_cerita": "Dua tahun terakhir",
+      "ilustrasi": "Ilustrasi/04.jpg",
+      "referensi": "Carousel/Little_Voices_04.jpg",
+      "arahan": "Tampilkan tumpukan skripsi. Perlambat pada kata namaku.",
+      "cue": [
+        {
+          "nomor": 16,
+          "mulai_ms": 33833,
+          "akhir_ms": 35250,
+          "teks": "Sejak Bapak kena stroke,",
+          "adegan": 4,
+          "baris": "Sejak Bapak kena stroke,"
+        },
+        {
+          "nomor": 17,
+          "mulai_ms": 35250,
+          "akhir_ms": 38458,
+          "teks": "aku yang menjaga kios fotokopi kami di seberang kampus.",
+          "adegan": 4,
+          "baris": "aku yang menjaga kios fotokopi\nkami di seberang kampus."
+        },
+        {
+          "nomor": 18,
+          "mulai_ms": 38458,
+          "akhir_ms": 39750,
+          "teks": "Umurku dua puluh lima.",
+          "adegan": 4,
+          "baris": "Umurku dua puluh lima."
+        },
+        {
+          "nomor": 19,
+          "mulai_ms": 39750,
+          "akhir_ms": 42875,
+          "teks": "Sudah ratusan skripsi kujilid dengan kedua tangan ini.",
+          "adegan": 4,
+          "baris": "Sudah ratusan skripsi kujilid\ndengan kedua tangan ini."
+        },
+        {
+          "nomor": 20,
+          "mulai_ms": 42875,
+          "akhir_ms": 45250,
+          "teks": "Tak satu pun bertuliskan namaku.",
+          "adegan": 4,
+          "baris": "Tak satu pun\nbertuliskan namaku."
+        }
+      ],
+      "mulai_frame": 812,
+      "akhir_frame": 1086,
+      "mulai_ms": 33833,
+      "akhir_ms": 45250
+    },
+    {
+      "adegan": 5,
+      "judul": "Harga Enam Bulan",
+      "waktu_cerita": "16.20 · Sore tadi",
+      "ilustrasi": "Ilustrasi/05.jpg",
+      "referensi": "Carousel/Little_Voices_05.jpg",
+      "arahan": "Pindah ke cahaya sore, nota, dan pensil. Sisakan ruang setelah jumlah lembar.",
+      "cue": [
+        {
+          "nomor": 21,
+          "mulai_ms": 45250,
+          "akhir_ms": 46708,
+          "teks": "Besok pukul delapan pagi,",
+          "adegan": 5,
+          "baris": "Besok pukul delapan pagi,"
+        },
+        {
+          "nomor": 22,
+          "mulai_ms": 46708,
+          "akhir_ms": 48333,
+          "teks": "pendaftaran sidang ditutup.",
+          "adegan": 5,
+          "baris": "pendaftaran sidang ditutup."
+        },
+        {
+          "nomor": 23,
+          "mulai_ms": 48333,
+          "akhir_ms": 51333,
+          "teks": "Kalau terlambat, aku harus bayar satu semester lagi.",
+          "adegan": 5,
+          "baris": "Kalau terlambat, aku harus\nbayar satu semester lagi."
+        },
+        {
+          "nomor": 24,
+          "mulai_ms": 51333,
+          "akhir_ms": 53500,
+          "teks": "Di balik nota, kuhitung berapa lembar",
+          "adegan": 5,
+          "baris": "Di balik nota,\nkuhitung berapa lembar"
+        },
+        {
+          "nomor": 25,
+          "mulai_ms": 53500,
+          "akhir_ms": 55833,
+          "teks": "yang harus kufotokopi untuk membayarnya.",
+          "adegan": 5,
+          "baris": "yang harus kufotokopi\nuntuk membayarnya."
+        },
+        {
+          "nomor": 26,
+          "mulai_ms": 55833,
+          "akhir_ms": 57208,
+          "teks": "Tiga puluh ribu lembar.",
+          "adegan": 5,
+          "baris": "Tiga puluh ribu lembar."
+        },
+        {
+          "nomor": 27,
+          "mulai_ms": 57708,
+          "akhir_ms": 60250,
+          "teks": "Itu pun kalau kami tak perlu makan.",
+          "adegan": 5,
+          "baris": "Itu pun kalau kami\ntak perlu makan."
+        }
+      ],
+      "mulai_frame": 1086,
+      "akhir_frame": 1446,
+      "mulai_ms": 45250,
+      "akhir_ms": 60250
+    },
+    {
+      "adegan": 6,
+      "judul": "Kursiku",
+      "waktu_cerita": "00.08 · Tengah malam",
+      "ilustrasi": "Ilustrasi/06.jpg",
+      "referensi": "Carousel/Little_Voices_06.jpg",
+      "arahan": "Hujan menguat. Perlihatkan ember di kursi biru sampai akhir kalimat.",
+      "cue": [
+        {
+          "nomor": 28,
+          "mulai_ms": 60250,
+          "akhir_ms": 61917,
+          "teks": "Angin mengangkat ujung seng.",
+          "adegan": 6,
+          "baris": "Angin mengangkat ujung seng."
+        },
+        {
+          "nomor": 29,
+          "mulai_ms": 61917,
+          "akhir_ms": 63167,
+          "teks": "Hujan tumpah ke meja.",
+          "adegan": 6,
+          "baris": "Hujan tumpah ke meja."
+        },
+        {
+          "nomor": 30,
+          "mulai_ms": 63167,
+          "akhir_ms": 65917,
+          "teks": "Kuangkat laptop, kupindahkan dua kardus kertas,",
+          "adegan": 6,
+          "baris": "Kuangkat laptop,\nkupindahkan dua kardus kertas,"
+        },
+        {
+          "nomor": 31,
+          "mulai_ms": 65917,
+          "akhir_ms": 67833,
+          "teks": "lalu kutaruh ember di atas kursi.",
+          "adegan": 6,
+          "baris": "lalu kutaruh ember\ndi atas kursi."
+        },
+        {
+          "nomor": 32,
+          "mulai_ms": 67833,
+          "akhir_ms": 70000,
+          "teks": "Aku baru menangis ketika hendak duduk",
+          "adegan": 6,
+          "baris": "Aku baru menangis\nketika hendak duduk"
+        },
+        {
+          "nomor": 33,
+          "mulai_ms": 70000,
+          "akhir_ms": 72917,
+          "teks": "dan melihat ember itu sudah duduk di sana.",
+          "adegan": 6,
+          "baris": "dan melihat ember\nitu sudah duduk di sana."
+        }
+      ],
+      "mulai_frame": 1446,
+      "akhir_frame": 1750,
+      "mulai_ms": 60250,
+      "akhir_ms": 72917
+    },
+    {
+      "adegan": 7,
+      "judul": "Dua Halaman",
+      "waktu_cerita": "00.46 · Di lantai kios",
+      "ilustrasi": "Ilustrasi/07.jpg",
+      "referensi": "Carousel/Little_Voices_07.jpg",
+      "arahan": "Putus ke lantai kios. Turunkan bunyi hujan sesaat sebelum pertanyaan terakhir.",
+      "cue": [
+        {
+          "nomor": 34,
+          "mulai_ms": 72917,
+          "akhir_ms": 74583,
+          "teks": "“Tinggal revisi dua halaman.",
+          "adegan": 7,
+          "baris": "“Tinggal revisi dua halaman."
+        },
+        {
+          "nomor": 35,
+          "mulai_ms": 74583,
+          "akhir_ms": 76250,
+          "teks": "Masa gitu aja nangis?”",
+          "adegan": 7,
+          "baris": "Masa gitu aja nangis?”"
+        },
+        {
+          "nomor": 36,
+          "mulai_ms": 76250,
+          "akhir_ms": 78250,
+          "teks": "Aku bersandar pada mesin fotokopi.",
+          "adegan": 7,
+          "baris": "Aku bersandar\npada mesin fotokopi."
+        },
+        {
+          "nomor": 37,
+          "mulai_ms": 78250,
+          "akhir_ms": 79583,
+          "teks": "Kalau kertasnya habis,",
+          "adegan": 7,
+          "baris": "Kalau kertasnya habis,"
+        },
+        {
+          "nomor": 38,
+          "mulai_ms": 79583,
+          "akhir_ms": 81792,
+          "teks": "lampu merah kecil di sudutnya menyala.",
+          "adegan": 7,
+          "baris": "lampu merah kecil\ndi sudutnya menyala."
+        },
+        {
+          "nomor": 39,
+          "mulai_ms": 81792,
+          "akhir_ms": 84792,
+          "teks": "Kalau aku yang habis, siapa yang tahu?",
+          "adegan": 7,
+          "baris": "Kalau aku yang habis,\nsiapa yang tahu?"
+        }
+      ],
+      "mulai_frame": 1750,
+      "akhir_frame": 2035,
+      "mulai_ms": 72917,
+      "akhir_ms": 84792
+    },
+    {
+      "adegan": 8,
+      "judul": "Yang Paling Pelan",
+      "waktu_cerita": "01.13 · Dini hari",
+      "ilustrasi": "Ilustrasi/08.jpg",
+      "referensi": "Carousel/Little_Voices_08.jpg",
+      "arahan": "Suara batin melembut. Biarkan jeda terasa sebelum ia mengangguk.",
+      "cue": [
+        {
+          "nomor": 40,
+          "mulai_ms": 84792,
+          "akhir_ms": 86958,
+          "teks": "Enam bulan lagi rasanya terlalu jauh.",
+          "adegan": 8,
+          "baris": "Enam bulan lagi\nrasanya terlalu jauh."
+        },
+        {
+          "nomor": 41,
+          "mulai_ms": 86958,
+          "akhir_ms": 89292,
+          "teks": "Besok siang pun tak sanggup kubayangkan.",
+          "adegan": 8,
+          "baris": "Besok siang pun tak\nsanggup kubayangkan."
+        },
+        {
+          "nomor": 42,
+          "mulai_ms": 89292,
+          "akhir_ms": 90833,
+          "teks": "Di sela dua tetes air,",
+          "adegan": 8,
+          "baris": "Di sela dua tetes air,"
+        },
+        {
+          "nomor": 43,
+          "mulai_ms": 90833,
+          "akhir_ms": 92458,
+          "teks": "sebuah suara kecil berbisik,",
+          "adegan": 8,
+          "baris": "sebuah suara kecil berbisik,"
+        },
+        {
+          "nomor": 44,
+          "mulai_ms": 92458,
+          "akhir_ms": 93917,
+          "teks": "“Kalau cuma sampai pagi,",
+          "adegan": 8,
+          "baris": "“Kalau cuma sampai pagi,"
+        },
+        {
+          "nomor": 45,
+          "mulai_ms": 93917,
+          "akhir_ms": 95625,
+          "teks": "kamu sanggup bertahan?”",
+          "adegan": 8,
+          "baris": "kamu sanggup bertahan?”"
+        },
+        {
+          "nomor": 46,
+          "mulai_ms": 96125,
+          "akhir_ms": 98625,
+          "teks": "Lama sekali sebelum aku mengangguk.",
+          "adegan": 8,
+          "baris": "Lama sekali sebelum\naku mengangguk."
+        }
+      ],
+      "mulai_frame": 2035,
+      "akhir_frame": 2367,
+      "mulai_ms": 84792,
+      "akhir_ms": 98625
+    },
+    {
+      "adegan": 9,
+      "judul": "Gol Ketiga",
+      "waktu_cerita": "Lima belas tahun lalu",
+      "ilustrasi": "Ilustrasi/09.jpg",
+      "referensi": "Carousel/Little_Voices_09.jpg",
+      "arahan": "Hubungkan tetes air dan bola di selokan dengan satu bunyi plung. Warna berganti menjadi jingga.",
+      "cue": [
+        {
+          "nomor": 47,
+          "mulai_ms": 98625,
+          "akhir_ms": 99500,
+          "teks": "Plung.",
+          "adegan": 9,
+          "baris": "Plung."
+        },
+        {
+          "nomor": 48,
+          "mulai_ms": 99500,
+          "akhir_ms": 101250,
+          "teks": "Umurku kembali sepuluh tahun.",
+          "adegan": 9,
+          "baris": "Umurku kembali sepuluh tahun."
+        },
+        {
+          "nomor": 49,
+          "mulai_ms": 101250,
+          "akhir_ms": 102500,
+          "teks": "Untuk ketiga kalinya,",
+          "adegan": 9,
+          "baris": "Untuk ketiga kalinya,"
+        },
+        {
+          "nomor": 50,
+          "mulai_ms": 102500,
+          "akhir_ms": 105292,
+          "teks": "kupungut bola dari selokan di belakang gawangku.",
+          "adegan": 9,
+          "baris": "kupungut bola dari selokan\ndi belakang gawangku."
+        },
+        {
+          "nomor": 51,
+          "mulai_ms": 105292,
+          "akhir_ms": 107250,
+          "teks": "Adikku, Putri, berlari ke arahku.",
+          "adegan": 9,
+          "baris": "Adikku, Putri,\nberlari ke arahku."
+        },
+        {
+          "nomor": 52,
+          "mulai_ms": 107250,
+          "akhir_ms": 109292,
+          "teks": "Kedua lututnya penuh tanah.",
+          "adegan": 9,
+          "baris": "Kedua lututnya penuh tanah."
+        }
+      ],
+      "mulai_frame": 2367,
+      "akhir_frame": 2623,
+      "mulai_ms": 98625,
+      "akhir_ms": 109292
+    },
+    {
+      "adegan": 10,
+      "judul": "Hitungan Putri",
+      "waktu_cerita": "Menjelang magrib",
+      "ilustrasi": "Ilustrasi/10.jpg",
+      "referensi": "Carousel/Little_Voices_10.jpg",
+      "arahan": "Putri bicara lugas dan ceria. Kakaknya bingung. Jaga dialog tetap spontan.",
+      "cue": [
+        {
+          "nomor": 53,
+          "mulai_ms": 109292,
+          "akhir_ms": 111583,
+          "teks": "“Mas, kalau mereka bisa bikin tiga gol,",
+          "adegan": 10,
+          "baris": "“Mas, kalau mereka\nbisa bikin tiga gol,"
+        },
+        {
+          "nomor": 54,
+          "mulai_ms": 111583,
+          "akhir_ms": 113750,
+          "teks": "kita bikin empat. Menang, kan?”",
+          "adegan": 10,
+          "baris": "kita bikin empat. Menang, kan?”"
+        },
+        {
+          "nomor": 55,
+          "mulai_ms": 113750,
+          "akhir_ms": 116458,
+          "teks": "“Gimana caranya aku bikin empat gol, Put?",
+          "adegan": 10,
+          "baris": "“Gimana caranya\naku bikin empat gol, Put?"
+        },
+        {
+          "nomor": 56,
+          "mulai_ms": 116458,
+          "akhir_ms": 117417,
+          "teks": "Aku kan kiper.”",
+          "adegan": 10,
+          "baris": "Aku kan kiper.”"
+        },
+        {
+          "nomor": 57,
+          "mulai_ms": 117417,
+          "akhir_ms": 118708,
+          "teks": "Putri menatapku heran.",
+          "adegan": 10,
+          "baris": "Putri menatapku heran."
+        },
+        {
+          "nomor": 58,
+          "mulai_ms": 118708,
+          "akhir_ms": 120333,
+          "teks": "“Lho, siapa yang nyuruh Mas",
+          "adegan": 10,
+          "baris": "“Lho, siapa yang nyuruh Mas"
+        },
+        {
+          "nomor": 59,
+          "mulai_ms": 120333,
+          "akhir_ms": 122750,
+          "teks": "bikin empat gol sendirian?”",
+          "adegan": 10,
+          "baris": "bikin empat gol sendirian?”"
+        }
+      ],
+      "mulai_frame": 2623,
+      "akhir_frame": 2946,
+      "mulai_ms": 109292,
+      "akhir_ms": 122750
+    },
+    {
+      "adegan": 11,
+      "judul": "Di antara Dua Angka",
+      "waktu_cerita": "01.14 · Kembali di kios",
+      "ilustrasi": "Ilustrasi/11.jpg",
+      "referensi": "Carousel/Little_Voices_11.jpg",
+      "arahan": "Beri jeda sebelum Kita. Biarkan kata itu berdiri sendiri.",
+      "cue": [
+        {
+          "nomor": 60,
+          "mulai_ms": 122750,
+          "akhir_ms": 124833,
+          "teks": "Aku lupa siapa yang menang sore itu.",
+          "adegan": 11,
+          "baris": "Aku lupa siapa\nyang menang sore itu."
+        },
+        {
+          "nomor": 61,
+          "mulai_ms": 124833,
+          "akhir_ms": 126500,
+          "teks": "Yang kuingat cuma dua angka.",
+          "adegan": 11,
+          "baris": "Yang kuingat cuma dua angka."
+        },
+        {
+          "nomor": 62,
+          "mulai_ms": 126500,
+          "akhir_ms": 127458,
+          "teks": "Tiga dan empat.",
+          "adegan": 11,
+          "baris": "Tiga dan empat."
+        },
+        {
+          "nomor": 63,
+          "mulai_ms": 127458,
+          "akhir_ms": 129792,
+          "teks": "Malam itu, baru kudengar satu kata kecil",
+          "adegan": 11,
+          "baris": "Malam itu, baru\nkudengar satu kata kecil"
+        },
+        {
+          "nomor": 64,
+          "mulai_ms": 129792,
+          "akhir_ms": 132333,
+          "teks": "yang selama ini terselip di antara keduanya.",
+          "adegan": 11,
+          "baris": "yang selama ini terselip\ndi antara keduanya."
+        },
+        {
+          "nomor": 65,
+          "mulai_ms": 133083,
+          "akhir_ms": 135083,
+          "teks": "Kita.",
+          "adegan": 11,
+          "baris": "Kita."
+        }
+      ],
+      "mulai_frame": 2946,
+      "akhir_frame": 3242,
+      "mulai_ms": 122750,
+      "akhir_ms": 135083
+    },
+    {
+      "adegan": 12,
+      "judul": "Pesan Terkirim",
+      "waktu_cerita": "01.19 · Untuk Dimas",
+      "ilustrasi": "Ilustrasi/12.jpg",
+      "referensi": "Carousel/Little_Voices_12.jpg",
+      "arahan": "Kembali ke layar ponsel. Tunjukkan ragu, lalu tekad mengirim pesan.",
+      "cue": [
+        {
+          "nomor": 66,
+          "mulai_ms": 135083,
+          "akhir_ms": 137042,
+          "teks": "Kubuka percakapanku dengan Dimas.",
+          "adegan": 12,
+          "baris": "Kubuka percakapanku\ndengan Dimas."
+        },
+        {
+          "nomor": 67,
+          "mulai_ms": 137042,
+          "akhir_ms": 139250,
+          "teks": "Tiga kali kutulis, “Maaf ganggu, Dim.”",
+          "adegan": 12,
+          "baris": "Tiga kali kutulis,\n“Maaf ganggu, Dim.”"
+        },
+        {
+          "nomor": 68,
+          "mulai_ms": 139250,
+          "akhir_ms": 140625,
+          "teks": "Tiga kali pula kuhapus.",
+          "adegan": 12,
+          "baris": "Tiga kali pula kuhapus."
+        },
+        {
+          "nomor": 69,
+          "mulai_ms": 140625,
+          "akhir_ms": 142417,
+          "teks": "“Dim, aku takut nggak selesai.",
+          "adegan": 12,
+          "baris": "“Dim, aku takut nggak selesai."
+        },
+        {
+          "nomor": 70,
+          "mulai_ms": 142417,
+          "akhir_ms": 144792,
+          "teks": "Bisa temenin aku sebentar?”",
+          "adegan": 12,
+          "baris": "Bisa temenin aku sebentar?”"
+        }
+      ],
+      "mulai_frame": 3242,
+      "akhir_frame": 3475,
+      "mulai_ms": 135083,
+      "akhir_ms": 144792
+    },
+    {
+      "adegan": 13,
+      "judul": "Ketukan",
+      "waktu_cerita": "01.43 · Di depan kios",
+      "ilustrasi": "Ilustrasi/13.jpg",
+      "referensi": "Carousel/Little_Voices_13.jpg",
+      "arahan": "Ketukan dan hujan. Dimas tersenyum. Biarkan humor mengenai ember terasa ringan.",
+      "cue": [
+        {
+          "nomor": 71,
+          "mulai_ms": 144792,
+          "akhir_ms": 146542,
+          "teks": "Ada yang mengetuk pintu kios.",
+          "adegan": 13,
+          "baris": "Ada yang mengetuk pintu kios."
+        },
+        {
+          "nomor": 72,
+          "mulai_ms": 146542,
+          "akhir_ms": 149417,
+          "teks": "Ketika kubuka, Dimas berdiri di sana, basah kuyup.",
+          "adegan": 13,
+          "baris": "Ketika kubuka, Dimas berdiri\ndi sana, basah kuyup."
+        },
+        {
+          "nomor": 73,
+          "mulai_ms": 149417,
+          "akhir_ms": 151458,
+          "teks": "“Dim, maksudku tadi lewat telepon.”",
+          "adegan": 13,
+          "baris": "“Dim, maksudku tadi\nlewat telepon.”"
+        },
+        {
+          "nomor": 74,
+          "mulai_ms": 151458,
+          "akhir_ms": 152792,
+          "teks": "Dia melongok ke dalam.",
+          "adegan": 13,
+          "baris": "Dia melongok ke dalam."
+        },
+        {
+          "nomor": 75,
+          "mulai_ms": 152792,
+          "akhir_ms": 154875,
+          "teks": "“Kalau embernya udah selesai duduk,",
+          "adegan": 13,
+          "baris": "“Kalau embernya\nudah selesai duduk,"
+        },
+        {
+          "nomor": 76,
+          "mulai_ms": 154875,
+          "akhir_ms": 156792,
+          "teks": "aku boleh gantian?”",
+          "adegan": 13,
+          "baris": "aku boleh gantian?”"
+        }
+      ],
+      "mulai_frame": 3475,
+      "akhir_frame": 3763,
+      "mulai_ms": 144792,
+      "akhir_ms": 156792
+    },
+    {
+      "adegan": 14,
+      "judul": "Halaman Pertama",
+      "waktu_cerita": "05.36 · Menjelang pagi",
+      "ilustrasi": "Ilustrasi/14.jpg",
+      "referensi": "Carousel/Little_Voices_14.jpg",
+      "arahan": "Irama ketikan mereda. Suara kertas dan cahaya pagi muncul bersamaan.",
+      "cue": [
+        {
+          "nomor": 77,
+          "mulai_ms": 156792,
+          "akhir_ms": 159417,
+          "teks": "Dimas membacakan setiap kalimat yang kutulis.",
+          "adegan": 14,
+          "baris": "Dimas membacakan setiap\nkalimat yang kutulis."
+        },
+        {
+          "nomor": 78,
+          "mulai_ms": 159417,
+          "akhir_ms": 162375,
+          "teks": "Kalau napasnya habis di tengah jalan, kuberi titik.",
+          "adegan": 14,
+          "baris": "Kalau napasnya habis\ndi tengah jalan, kuberi titik."
+        },
+        {
+          "nomor": 79,
+          "mulai_ms": 162375,
+          "akhir_ms": 163875,
+          "teks": "Saat langit mulai terang,",
+          "adegan": 14,
+          "baris": "Saat langit mulai terang,"
+        },
+        {
+          "nomor": 80,
+          "mulai_ms": 163875,
+          "akhir_ms": 165125,
+          "teks": "kutekan tombol cetak.",
+          "adegan": 14,
+          "baris": "kutekan tombol cetak."
+        },
+        {
+          "nomor": 81,
+          "mulai_ms": 165125,
+          "akhir_ms": 167042,
+          "teks": "Di kertas yang masih hangat itu,",
+          "adegan": 14,
+          "baris": "Di kertas yang masih\nhangat itu,"
+        },
+        {
+          "nomor": 82,
+          "mulai_ms": 167042,
+          "akhir_ms": 169417,
+          "teks": "tepat di bawah judul, ada namaku.",
+          "adegan": 14,
+          "baris": "tepat di bawah judul,\nada namaku."
+        }
+      ],
+      "mulai_frame": 3763,
+      "akhir_frame": 4066,
+      "mulai_ms": 156792,
+      "akhir_ms": 169417
+    },
+    {
+      "adegan": 15,
+      "judul": "Pagi",
+      "waktu_cerita": "06.12 · Di seberang jalan",
+      "ilustrasi": "Ilustrasi/15.jpg",
+      "referensi": "Carousel/Little_Voices_15.jpg",
+      "arahan": "Ulangi nada pertanyaan pembuka. Jawab dengan tenang. Tahan gambar payung sampai kalimat terakhir selesai.",
+      "cue": [
+        {
+          "nomor": 83,
+          "mulai_ms": 169417,
+          "akhir_ms": 171458,
+          "teks": "“Kamu kapan?” bisik suara itu lagi.",
+          "adegan": 15,
+          "baris": "“Kamu kapan?” bisik\nsuara itu lagi."
+        },
+        {
+          "nomor": 84,
+          "mulai_ms": 171458,
+          "akhir_ms": 173417,
+          "teks": "“Sekarang.” Di bawah satu payung,",
+          "adegan": 15,
+          "baris": "“Sekarang.” Di bawah\nsatu payung,"
+        },
+        {
+          "nomor": 85,
+          "mulai_ms": 173417,
+          "akhir_ms": 174958,
+          "teks": "aku dan Dimas menyeberang.",
+          "adegan": 15,
+          "baris": "aku dan Dimas menyeberang."
+        },
+        {
+          "nomor": 86,
+          "mulai_ms": 174958,
+          "akhir_ms": 176917,
+          "teks": "Dari kios Bapak ke gerbang kampus",
+          "adegan": 15,
+          "baris": "Dari kios Bapak\nke gerbang kampus"
+        },
+        {
+          "nomor": 87,
+          "mulai_ms": 176917,
+          "akhir_ms": 178417,
+          "teks": "cuma tujuh belas langkah.",
+          "adegan": 15,
+          "baris": "cuma tujuh belas langkah."
+        },
+        {
+          "nomor": 88,
+          "mulai_ms": 178417,
+          "akhir_ms": 181750,
+          "teks": "Aku menempuhnya dalam dua tahun.",
+          "adegan": 15,
+          "baris": "Aku menempuhnya\ndalam dua tahun."
+        }
+      ],
+      "mulai_frame": 4066,
+      "akhir_frame": 4398,
+      "mulai_ms": 169417,
+      "akhir_ms": 183250
+    }
+  ],
+  "jeda_tambahan_ms": {
+    "3": 1000,
+    "26": 500,
+    "45": 500,
+    "64": 750
+  },
+  "tahan_akhir_ms": 1500
+}
