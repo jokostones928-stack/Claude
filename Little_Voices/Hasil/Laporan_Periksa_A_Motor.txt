@@ -1,0 +1,35 @@
+Pemeriksaan Little_Voices_Sampai_Pagi_Dulu_A_Motor.mp4
+
+OK     video H.264 (h264, High)
+OK     resolusi 1080x1920
+OK     fps 24/1
+OK     pix_fmt yuv420p
+OK     jumlah bingkai 4398 (timeline 4398)
+OK     audio AAC 48000 Hz 2 ch
+OK     durasi 183.250 s (3:03.25); acuan 2:59 + jeda arahan
+OK     durasi audio 183.250 s
+OK     SRT berisi 88 potongan
+OK     teks SRT sama kata demi kata dengan naskah versi A (baris 84, 85 diganti)
+OK     teks tiap potongan sama dengan SRT asli + penggantian versi
+OK     waktu SRT berurutan, tanpa tumpang tindih
+OK     potongan terpendek tampil 0.88 s
+OK     baris terakhir selesai 181.75 s, 1.50 s sebelum akhir video
+OK     adegan 01 'Little Voices' ada gambar (kontras 36)
+OK     adegan 02 'Dasi Biru' ada gambar (kontras 45)
+OK     adegan 03 'Tak Ada Pesan Baru' ada gambar (kontras 27)
+OK     adegan 04 'Ratusan Nama' ada gambar (kontras 48)
+OK     adegan 05 'Harga Enam Bulan' ada gambar (kontras 58)
+OK     adegan 06 'Kursiku' ada gambar (kontras 33)
+OK     adegan 07 'Dua Halaman' ada gambar (kontras 26)
+OK     adegan 08 'Yang Paling Pelan' ada gambar (kontras 22)
+OK     adegan 09 'Gol Ketiga' ada gambar (kontras 54)
+OK     adegan 10 'Hitungan Putri' ada gambar (kontras 42)
+OK     adegan 11 'Di antara Dua Angka' ada gambar (kontras 32)
+OK     adegan 12 'Pesan Terkirim' ada gambar (kontras 26)
+OK     adegan 13 'Ketukan' ada gambar (kontras 39)
+OK     adegan 14 'Halaman Pertama' ada gambar (kontras 60)
+OK     adegan 15 'Pagi' ada gambar (kontras 48)
+OK     tidak ada layar hitam kecuali fade penutup []
+OK     kekerasan -18.1 LUFS, true peak -1.0 dBFS
+
+31/31 lolos
