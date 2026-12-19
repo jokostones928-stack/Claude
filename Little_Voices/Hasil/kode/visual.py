@@ -56,7 +56,15 @@ CAM = {
 RAIN = {1: 0.9, 13: 0.45, 15: 0.25}
 
 ACC_CUES = {12, 13, 34, 35, 39, 44, 45, 69, 70, 83, 88}   # inner voice / message lines
+ACC_CUES |= set(spec.get('varian', {}).get('aksen', []))
+if spec.get('varian'):
+    RAIN[13] = 0.2   # the new scene 13 already paints heavy rain
 ONE_CUES = {'Kita.', '“Kamu kapan?”', 'Plung.'}
+
+
+def mp4_name():
+    v = spec.get('varian')
+    return f"Little_Voices_Sampai_Pagi_Dulu_{v['kode']}_{v['nama']}.mp4" if v else 'Little_Voices_Sampai_Pagi_Dulu.mp4'
 
 
 def ease(u, kind):
@@ -71,8 +79,11 @@ def load_sources():
     src = {}
     for sc in spec['adegan']:
         im = Image.open(ROOT / sc['ilustrasi']).convert('RGB')
-        # 2x Lanczos master so the slow push stays clean
-        src[sc['adegan']] = im.resize((im.width * 2, im.height * 2), Image.LANCZOS)
+        if im.width < 1500:  # 2x Lanczos master so the slow push stays clean
+            im = im.resize((im.width * 2, im.height * 2), Image.LANCZOS)
+        src[sc['adegan']] = im
+        if 'kamera' in sc:
+            CAM[sc['adegan']] = tuple(sc['kamera'])
     return src
 
 
@@ -292,5 +303,5 @@ def render(audio, out):
 
 if __name__ == '__main__':
     audio = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 and sys.argv[1] != '-' else None
-    out = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HASIL / 'Little_Voices_Sampai_Pagi_Dulu.mp4'
+    out = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HASIL / mp4_name()
     render(audio, out)

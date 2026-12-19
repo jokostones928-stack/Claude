@@ -2,6 +2,7 @@
 
     python3 Hasil/kode/build.py              # sound design + score only
     python3 Hasil/kode/build.py narasi.wav   # with a narration recording
+    python3 Hasil/kode/build.py A            # ending variant A, B or C (varian.json)
 
 Steps: retime timeline -> synthesise mix -> render picture + mux -> check.
 Needs Python 3.9+, numpy, Pillow and FFmpeg with libass + libx264.
@@ -19,8 +20,11 @@ def run(*args):
     subprocess.run([py, *map(str, args)], cwd=ROOT, check=True)
 
 
-nar = sys.argv[1:2]
-run(KODE / 'timeline.py')
+# arguments: optional variant (A, B or C from varian.json) and/or a narration file
+args = sys.argv[1:]
+var = [a for a in args if a in ('A', 'B', 'C')]
+nar = [a for a in args if a not in ('A', 'B', 'C')][:1]
+run(KODE / 'timeline.py', *var)
 run(KODE / 'audio.py', *nar)
 run(KODE / 'visual.py', KODE / 'build' / 'mix.wav')
 run(KODE / 'periksa.py')

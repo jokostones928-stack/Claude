@@ -738,7 +738,7 @@
       "adegan": 13,
       "judul": "Ketukan",
       "waktu_cerita": "01.43 · Di depan kios",
-      "ilustrasi": "Ilustrasi/13.jpg",
+      "ilustrasi": "Ilustrasi/13_kopi.png",
       "referensi": "Carousel/Little_Voices_13.jpg",
       "arahan": "Ketukan dan hujan. Dimas tersenyum. Biarkan humor mengenai ember terasa ringan.",
       "cue": [
@@ -793,6 +793,15 @@
       ],
       "mulai_frame": 3475,
       "akhir_frame": 3763,
+      "kamera": [
+        1.0,
+        1.12,
+        0.47,
+        0.42,
+        0.47,
+        0.38,
+        "io"
+      ],
       "mulai_ms": 144792,
       "akhir_ms": 156792
     },
@@ -862,7 +871,7 @@
       "adegan": 15,
       "judul": "Pagi",
       "waktu_cerita": "06.12 · Di seberang jalan",
-      "ilustrasi": "Ilustrasi/15.jpg",
+      "ilustrasi": "Ilustrasi/15C_putri.png",
       "referensi": "Carousel/Little_Voices_15.jpg",
       "arahan": "Ulangi nada pertanyaan pembuka. Jawab dengan tenang. Tahan gambar payung sampai kalimat terakhir selesai.",
       "cue": [
@@ -878,17 +887,17 @@
           "nomor": 84,
           "mulai_ms": 171458,
           "akhir_ms": 173417,
-          "teks": "“Sekarang.” Di bawah satu payung,",
+          "teks": "“Sekarang.” Kukirim pesan untuk Putri.",
           "adegan": 15,
-          "baris": "“Sekarang.” Di bawah\nsatu payung,"
+          "baris": "“Sekarang.” Kukirim\npesan untuk Putri."
         },
         {
           "nomor": 85,
           "mulai_ms": 173417,
           "akhir_ms": 174958,
-          "teks": "aku dan Dimas menyeberang.",
+          "teks": "“Put, hari ini kita daftar sidang.”",
           "adegan": 15,
-          "baris": "aku dan Dimas menyeberang."
+          "baris": "“Put, hari ini\nkita daftar sidang.”"
         },
         {
           "nomor": 86,
@@ -917,10 +926,26 @@
       ],
       "mulai_frame": 4066,
       "akhir_frame": 4398,
+      "kamera": [
+        1.0,
+        1.06,
+        0.5,
+        0.37,
+        0.47,
+        0.36,
+        "io"
+      ],
       "mulai_ms": 169417,
       "akhir_ms": 183250
     }
   ],
+  "varian": {
+    "kode": "C",
+    "nama": "Mengabari_Putri",
+    "aksen": [
+      85
+    ]
+  },
   "jeda_tambahan_ms": {
     "3": 1000,
     "26": 500,

@@ -29,3 +29,15 @@ Urutannya: `timeline.py` (jeda arahan → `timeline_final.json` + SRT), `audio.p
 ## Narasi
 
 Materi awal tidak memuat rekaman suara. Model TTS berbahasa Indonesia tidak tersedia secara lokal di lingkungan render ini, jadi film ini dipandu teks. Untuk menambahkan narasi, rekam `Video/Narasi.txt` sesuai waktu di `Little_Voices.srt`, lalu jalankan `python3 Hasil/kode/build.py narasi.wav`. Musik dan suasana akan otomatis turun di bawah suara. Jika tempo rekaman berbeda, sesuaikan `mulai_ms`/`akhir_ms` di `Video/Timeline.json` lebih dulu.
+
+## Tiga versi penutup
+
+Supaya persahabatan Dimas dan tokoh aku terbaca sebagai setia kawan, adegan 13 dan 15 memakai ilustrasi baru, dan dua baris di adegan 15 ditulis ulang. Adegan 13 sama di ketiga versi: Dimas datang membawa kopi dan gorengan. Pengaturan tiap versi ada di `kode/varian.json`.
+
+| Versi | Gambar adegan 15 | Cue 84–85 | Suara |
+|---|---|---|---|
+| A · Motor | `Ilustrasi/15A_motor.png` | “Sekarang.” Dimas menyalakan motornya. / Aku membonceng, memeluk skripsiku. | motor diselah lalu melaju |
+| B · Payung untuk Skripsi | `Ilustrasi/15B_payung.png` | “Sekarang.” Dimas memayungi skripsiku. / Kami berdua basah kuyup. | 17 langkah, dua orang |
+| C · Mengabari Putri | `Ilustrasi/15C_putri.png` | “Sekarang.” Kukirim pesan untuk Putri. / “Put, hari ini kita daftar sidang.” | pesan terkirim, langkah sendiri |
+
+Baris lain, termasuk “Dari kios Bapak ke gerbang kampus / cuma tujuh belas langkah. / Aku menempuhnya dalam dua tahun.”, tidak berubah. Render satu versi dengan `python3 Hasil/kode/build.py A` (atau `B`/`C`). Hasilnya diberi nama `Little_Voices_Sampai_Pagi_Dulu_<versi>.mp4` beserta SRT dan laporan periksa yang sesuai. `Little_Voices_Sampai_Pagi_Dulu.mp4` tetap versi asli.

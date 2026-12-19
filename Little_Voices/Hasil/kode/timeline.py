@@ -21,8 +21,24 @@ GAPS = {
 TAIL_MS = 1500  # hold after "Aku menempuhnya dalam dua tahun."
 
 
-def build():
+def variant(name):
+    if not name:
+        return None
+    v = json.loads((KODE / 'varian.json').read_text(encoding='utf-8'))[name]
+    v['kode'] = name
+    return v
+
+
+def build(var=None):
     spec = json.loads((ROOT / 'Video' / 'Timeline.json').read_text(encoding='utf-8'))
+    if var:
+        for sc in spec['adegan']:
+            k = str(sc['adegan'])
+            if k in var['ilustrasi']:
+                sc['ilustrasi'] = var['ilustrasi'][k]
+            if k in var['kamera']:
+                sc['kamera'] = var['kamera'][k]
+        spec['varian'] = {'kode': var['kode'], 'nama': var['nama'], 'aksen': var['aksen']}
     fps = spec['fps']
     # line breaks are taken from the supplied SRT (the words are identical)
     srt = (ROOT / 'Video' / 'Little_Voices_ID.srt').read_text(encoding='utf-8-sig').strip().split('\n\n')
@@ -38,6 +54,9 @@ def build():
             c['adegan'] = sc['adegan']
             assert lines[c['nomor']].replace('\n', ' ') == c['teks'], c['nomor']
             c['baris'] = lines[c['nomor']]
+            if var and str(c['nomor']) in var['teks']:
+                c['baris'] = var['teks'][str(c['nomor'])]
+                c['teks'] = c['baris'].replace('\n', ' ')
             cues.append(c)
     scenes = spec['adegan']
     for a, b in zip(scenes, scenes[1:]):
@@ -59,15 +78,21 @@ def srt_time(ms):
     return f'{h:02}:{m:02}:{s:02},{ms:03}'
 
 
+def srt_name(spec):
+    v = spec.get('varian')
+    return f"Little_Voices_{v['kode']}_{v['nama']}.srt" if v else 'Little_Voices.srt'
+
+
 def write(spec, cues):
     (KODE / 'timeline_final.json').write_text(
         json.dumps(spec, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     blocks = [f"{c['nomor']}\n{srt_time(c['mulai_ms'])} --> {srt_time(c['akhir_ms'])}\n{c['baris']}"
               for c in cues]
-    (HASIL / 'Little_Voices.srt').write_text('\n\n'.join(blocks) + '\n', encoding='utf-8')
+    (HASIL / srt_name(spec)).write_text('\n\n'.join(blocks) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':
-    s, c = build()
+    import sys
+    s, c = build(variant(sys.argv[1] if len(sys.argv) > 1 else None))
     write(s, c)
     print(f"{len(c)} cue, {s['durasi_detik']:.3f} s")

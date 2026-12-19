@@ -209,6 +209,26 @@ def bird_phrase():
     return np.concatenate(out)
 
 
+def scooter(start, end):
+    """Small four-stroke scooter: kick start, idle, pull away and fade down the street."""
+    d = end - start
+    t = tt(d)
+    kick = 0.35
+    fire = np.interp(t, [0, kick, kick + 1.2, kick + 2.2, kick + 3.5, d], [0, 0, 14, 26, 31, 31])
+    ph = 2 * np.pi * np.cumsum(fire) / SR
+    pulses = sum(np.sin(k * ph + 0.4 * k) / k ** 0.8 for k in range(1, 14))
+    rough = fft_filter(noise(len(t)), bandpass(80, 900)) * (0.6 + 0.4 * np.sin(ph) ** 8)
+    eng = fft_filter(pulses + 0.6 * rough, bandpass(35, 1600))
+    on = np.clip((t - kick) / 0.15, 0, 1)
+    away = np.interp(t, [0, kick + 2.2, d], [1, 1, 0.35])      # rolling away
+    x = eng * on * away
+    k = np.zeros_like(t)                                         # kick lever + starter clatter
+    kk = int(kick * SR)
+    k[:kk] = fft_filter(noise(kk), bandpass(300, 3000)) * np.exp(-tt(kick) / 0.08)
+    tyre = fft_filter(noise(len(t)), bandpass(600, 5000)) * np.clip((t - kick - 2.0) / 1.0, 0, 1) * away * 0.25
+    return norm(x + k * 0.5 + tyre).astype(np.float32)
+
+
 def footstep():
     t = tt(0.22)
     x = np.sin(2 * np.pi * 70 * t) * np.exp(-t / 0.03) * 0.6
@@ -461,10 +481,18 @@ def build(narration=None):
     umb[rng.integers(int(S(15) * SR), int(E(15) * SR), k)] = rng.uniform(0.2, 1, k)
     umb = conv(umb, fft_filter(noise(int(0.03 * SR)), bandpass(600, 3000)) * np.exp(-tt(0.03) / 0.006))
     amb += np.stack([umb, umb]) * 0.05 * env([(0, 0), (S(15), 0.0), (S(15) + 0.05, 1), (C(86), 0.5), (DUR - 1.5, 0), (DUR, 0)])
-    step_t = np.linspace(C(84) + 0.9, CE(87) - 0.1, 17)
-    for i, at in enumerate(step_t):
-        place(sfx, footstep(), at, 0.05, -0.15 if i % 2 else 0.05)
-        place(sfx, footstep(), at + 0.11, 0.035, 0.25 if i % 2 else 0.1)
+    var = spec.get('varian', {}).get('kode')
+    if var == 'A':     # Dimas kick-starts the scooter and they ride the seventeen steps
+        place(sfx, scooter(C(84) + 0.4, DUR), C(84) + 0.4, 0.11, 0.1)
+    elif var == 'C':   # he walks alone, sends the message; Dimas waits by the gate
+        place(sfx, whoosh(0.45), CE(85) - 0.5, 0.05, 0.1)
+        for i, at in enumerate(np.linspace(C(86), CE(87) - 0.1, 9)):
+            place(sfx, footstep(), at, 0.045, -0.1 if i % 2 else 0.1)
+    else:              # seventeen steps, two people
+        step_t = np.linspace(C(84) + 0.9, CE(87) - 0.1, 17)
+        for i, at in enumerate(step_t):
+            place(sfx, footstep(), at, 0.05, -0.15 if i % 2 else 0.05)
+            place(sfx, footstep(), at + 0.11, 0.035, 0.25 if i % 2 else 0.1)
 
     # ---- score ---------------------------------------------------------
     # 1: no music. In the pause after "Kamu kapan?" one open fifth, very low.

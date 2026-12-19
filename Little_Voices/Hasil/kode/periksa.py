@@ -10,9 +10,12 @@ from PIL import Image
 KODE = Path(__file__).resolve().parent
 HASIL = KODE.parent
 ROOT = HASIL.parent
-MP4 = HASIL / 'Little_Voices_Sampai_Pagi_Dulu.mp4'
-SRT = HASIL / 'Little_Voices.srt'
 spec = json.loads((KODE / 'timeline_final.json').read_text(encoding='utf-8'))
+VAR = spec.get('varian')
+OVR = json.loads((KODE / 'varian.json').read_text(encoding='utf-8'))[VAR['kode']]['teks'] if VAR else {}
+TAG = f"_{VAR['kode']}_{VAR['nama']}" if VAR else ''
+MP4 = HASIL / f'Little_Voices_Sampai_Pagi_Dulu{TAG}.mp4'
+SRT = HASIL / f'Little_Voices{TAG}.srt'
 out, bad = [], []
 
 
@@ -45,8 +48,12 @@ if a:
     ok(abs(float(a[0]['duration']) - want / 24) < 0.1, f"durasi audio {float(a[0]['duration']):.3f} s")
 
 # captions vs script, word for word
+orig = (ROOT / 'Video' / 'Little_Voices_ID.srt').read_text(encoding='utf-8-sig').strip().split('\n\n')
+expect = [OVR.get(o.split('\n', 1)[0], o.split('\n', 2)[2]) for o in orig]
 naskah = (ROOT / 'Video' / 'Narasi.txt').read_text(encoding='utf-8')
 flat = re.sub(r'\s+', ' ', naskah).strip()
+if VAR:   # the variant changes some lines: compare against the script with those lines replaced
+    flat = re.sub(r'\s+', ' ', ' '.join(e.replace('\n', ' ') for e in expect)).strip()
 blocks = SRT.read_text(encoding='utf-8').strip().split('\n\n')
 ok(len(blocks) == 88, f'SRT berisi {len(blocks)} potongan')
 texts, times = [], []
@@ -55,9 +62,9 @@ for b in blocks:
     texts.append(body.replace('\n', ' '))
     s, e = [sum(float(x) * m for x, m in zip(t.replace(',', '.').split(':'), (3600, 60, 1))) for t in tm.split(' --> ')]
     times.append((s, e))
-ok(re.sub(r'\s+', ' ', ' '.join(texts)) == flat, 'teks SRT sama kata demi kata dengan Narasi.txt')
-orig = (ROOT / 'Video' / 'Little_Voices_ID.srt').read_text(encoding='utf-8-sig').strip().split('\n\n')
-ok([o.split('\n', 2)[2] for o in orig] == [b.split('\n', 2)[2] for b in blocks], 'teks tiap potongan sama dengan SRT asli')
+ok(re.sub(r'\s+', ' ', ' '.join(texts)) == flat,
+   'teks SRT sama kata demi kata dengan ' + (f"naskah versi {VAR['kode']} (baris {', '.join(OVR)} diganti)" if VAR else 'Narasi.txt'))
+ok(expect == [b.split('\n', 2)[2] for b in blocks], 'teks tiap potongan sama dengan SRT asli' + (' + penggantian versi' if VAR else ''))
 ok(all(s < e for s, e in times) and all(times[i][1] <= times[i + 1][0] for i in range(87)), 'waktu SRT berurutan, tanpa tumpang tindih')
 short = min(e - s for s, e in times)
 ok(short >= 0.8, f'potongan terpendek tampil {short:.2f} s')
@@ -87,9 +94,9 @@ if I:
 sheet = Image.new('RGB', (5 * 216, 3 * 384))
 for i, im in enumerate(frames):
     sheet.paste(Image.fromarray(im).resize((216, 384), Image.LANCZOS), ((i % 5) * 216, (i // 5) * 384))
-sheet.save(HASIL / 'Periksa_Adegan.jpg', quality=90)
+sheet.save(HASIL / f'Periksa_Adegan{TAG}.jpg', quality=90)
 
 text = 'Pemeriksaan ' + MP4.name + '\n\n' + '\n'.join(out) + f"\n\n{len(out) - len(bad)}/{len(out)} lolos\n"
-(HASIL / 'Laporan_Periksa.txt').write_text(text, encoding='utf-8')
+(HASIL / f'Laporan_Periksa{TAG}.txt').write_text(text, encoding='utf-8')
 print(text)
 sys.exit(1 if bad else 0)

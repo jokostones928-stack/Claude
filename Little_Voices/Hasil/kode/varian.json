@@ -1,0 +1,30 @@
+{
+  "_catatan": "Versi penutup. Adegan 13 memakai gambar Dimas membawa kopi dan gorengan di semua versi. Teks yang tidak disebut tetap sama dengan naskah.",
+  "A": {
+    "nama": "Motor",
+    "ilustrasi": {"13": "Ilustrasi/13_kopi.png", "15": "Ilustrasi/15A_motor.png"},
+    "kamera": {"13": [1.00, 1.12, 0.47, 0.42, 0.47, 0.38, "io"],
+               "15": [1.16, 1.06, 0.36, 0.52, 0.40, 0.50, "io"]},
+    "teks": {"84": "“Sekarang.” Dimas\nmenyalakan motornya.",
+             "85": "Aku membonceng,\nmemeluk skripsiku."},
+    "aksen": []
+  },
+  "B": {
+    "nama": "Payung_untuk_Skripsi",
+    "ilustrasi": {"13": "Ilustrasi/13_kopi.png", "15": "Ilustrasi/15B_payung.png"},
+    "kamera": {"13": [1.00, 1.12, 0.47, 0.42, 0.47, 0.38, "io"],
+               "15": [1.06, 1.00, 0.50, 0.57, 0.50, 0.56, "io"]},
+    "teks": {"84": "“Sekarang.” Dimas\nmemayungi skripsiku.",
+             "85": "Kami berdua\nbasah kuyup."},
+    "aksen": []
+  },
+  "C": {
+    "nama": "Mengabari_Putri",
+    "ilustrasi": {"13": "Ilustrasi/13_kopi.png", "15": "Ilustrasi/15C_putri.png"},
+    "kamera": {"13": [1.00, 1.12, 0.47, 0.42, 0.47, 0.38, "io"],
+               "15": [1.00, 1.06, 0.50, 0.37, 0.47, 0.36, "io"]},
+    "teks": {"84": "“Sekarang.” Kukirim\npesan untuk Putri.",
+             "85": "“Put, hari ini\nkita daftar sidang.”"},
+    "aksen": [85]
+  }
+}
