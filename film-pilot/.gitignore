@@ -1,0 +1,4 @@
+node_modules/
+frames*/
+data/city.json
+__pycache__/

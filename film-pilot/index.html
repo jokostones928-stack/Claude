@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:960px;height:540px;overflow:hidden;font-family:"DejaVu Sans Mono",monospace;color:#fff}
+canvas{position:absolute;left:0;top:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#hud{position:absolute;inset:0;text-shadow:0 0 4px rgba(0,0,0,.9)}
+.c{position:absolute;width:14px;height:14px;border:1.5px solid rgba(255,255,255,.75)}
+#tl{left:26px;top:22px}#tr{right:26px;top:22px;text-align:right}#bl{left:26px;bottom:26px}#br{right:26px;bottom:24px}
+.p{position:absolute;font-size:9px;line-height:1.45;letter-spacing:.04em}
+.big{font-size:15px;font-weight:bold;letter-spacing:.08em}.o{color:#ffb347}.dim{opacity:.6}
+#nar{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-size:15px;font-weight:bold}
+#nar span{background:rgba(8,10,16,.72);padding:4px 10px;color:#ffb347}
+#trk{position:absolute;border:1px solid rgba(255,179,71,.85)}
+#trkl{position:absolute;font-size:8px;line-height:1.4;background:rgba(8,10,16,.75);padding:2px 5px}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+#title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;font-family:Inter,sans-serif}
+#title b{font-size:38px;letter-spacing:.02em}#title i{font-style:normal;font-size:12px;margin-top:10px;opacity:.7;font-family:"DejaVu Sans Mono",monospace}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="stage"><canvas id="cv"></canvas><div id="vig"></div>
+<div id="hud">
+ <div class="c" style="left:14px;top:12px;border-right:0;border-bottom:0"></div><div class="c" style="right:14px;top:12px;border-left:0;border-bottom:0"></div>
+ <div class="c" style="left:14px;bottom:12px;border-right:0;border-top:0"></div><div class="c" style="right:14px;bottom:12px;border-left:0;border-top:0"></div>
+ <div id="tl" class="p"><div class="big">BUNDARAN HI</div><div class="o" id="st">MELACAK KOTAK 01</div></div>
+ <div id="tr" class="p"><div class="big" id="clk"></div><div id="geo"></div><div id="alt"></div><div class="o" id="spd"></div></div>
+ <div id="bl" class="p"><div class="dim">RUTE</div><div id="rt"></div></div>
+ <div id="br" class="p dim" style="font-size:7px">Map data © OpenStreetMap contributors · Overture Maps</div>
+ <div id="trk"></div><div id="trkl"></div>
+ <div id="nar"><span id="nt"></span></div>
+</div>
+<div id="fade"></div><div id="title"><b>Kotak Kecil</b><i>PILOT · BUNDARAN HI · semua gambar dari kode</i></div>
+</div><script type="module" src="film.js"></script></body></html>
