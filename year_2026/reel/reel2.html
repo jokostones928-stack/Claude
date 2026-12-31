@@ -38,7 +38,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0e0b10
 </style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
 <div id="dim" class="o"></div>
-<div id="shade" class="o"></div><div id="tag" class="o"><span><b>SIKSOKONCO</b> · 2026</span><span id="cnt"></span></div>
+<div id="shade" class="o"></div><div id="tag" class="o"><span><b>2026</b> IN 3D</span><span id="cnt"></span></div>
 <div id="title" class="o"><div class="no" id="tno"></div><h1 id="tt"></h1><p id="tp"></p></div>
 <div id="hud" class="o"><div class="g"><div><span>DISTANCE</span><b id="hD"></b></div><div><span>ALTITUDE</span><b id="hA"></b></div><div><span>CLOCK</span><b id="hT"></b></div><div><span>HEART</span><b id="hH"></b></div></div><canvas id="prof" width="1912" height="240"></canvas></div>
 <div id="stamp" class="o"></div>
@@ -110,7 +110,7 @@ window.renderAt=function(fi){const t=fi/FPS;['#flash','#stamp','#tag','#shade','
  const y=D.year;
  if(t<COLD){
   if(t<4){backdrop(W[3],t,.4,1);scene(`<div class="ty" style="opacity:${cl((t-.4)/.5)}">Thank you,</div><div class="ty"><em style="opacity:${cl((t-1.3)/.5)}">2026.</em></div>`,cl((4-t)/.4))}
-  else{const u=t-4;backdrop(W[3],u,.4,1-cl(u/1.2)*.55);scene(`<div class="kick">SIKSOKONCO</div><div class="big o2">2026</div><div class="unit">One year on foot,<br>replayed in 3D.</div>`,cl(u/.6)*cl((COLD-t)/.4))}
+  else{const u=t-4;backdrop(W[3],u,.4,1-cl(u/1.2)*.55);scene(`<div class="kick">ERWIN DAMAR</div><div class="big o2">2026</div><div class="unit">One year on foot,<br>replayed in 3D.</div>`,cl(u/.6)*cl((COLD-t)/.4))}
  } else if(t<R0){const u=t-Y0,S=[0,4,8,12,16,20,26,32],k=S.findIndex((s,i)=>u>=s&&u<S[i+1]),a=u-S[k],L=S[k+1]-S[k],o=fade(a,0,L,.4);
   backdrop(W[k%5],u-S[k],k*1.1,.5);
   const B=[
@@ -152,8 +152,8 @@ window.renderAt=function(fi){const t=fi/FPS;['#flash','#stamp','#tag','#shade','
    [9,12.5,`<div class="ty" style="font-size:100px">Every kilometre<br>still counted.</div>`],
    [12.5,17,`<div class="ty">Thank you,<br><em>2026.</em></div>`],
    [17,21.5,`<div class="ty">See you,<br><em>2027.</em></div>`],
-   [21.5,26.5,`<div class="kick">GAS TERUS</div><div class="ty">SiksoKonco.</div><div class="sub">Merbabu, we have unfinished business.</div>`],
-   [26.5,30.1,`<div class="kick" style="text-align:center;margin:0">SIKSOKONCO · 2026 → 2027</div>`]];
+   [21.5,26.5,`<div class="kick">2027</div><div class="ty">Same mountains.<br><em>Stronger legs.</em></div><div class="sub">Merbabu, we have unfinished business.</div>`],
+   [26.5,30.1,`<div style="text-align:center"><div class="kick" style="margin-bottom:18px">FOLLOW THE NEXT CHAPTER</div><div class="unit" style="margin:0">Erwin Damar<br>on Strava</div><div class="sub">strava.com/athletes/131580076</div></div>`]];
   const q=Q.find(x=>u>=x[0]&&u<x[1]);scene(q[2],fade(u,q[0],q[1],.4));
   if(u<.25)vis('#flash',(.25-u)/.25*.9)}
  R.render(S,C)};
