@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 year in 3D</title>
+<meta name="claude:search" content="A personal running year in review with a 3D replay of five races on real mountain terrain. Pick a race and watch a glowing runner retrace the GPS track over shaded elevation, with live distance, altitude, heart rate and an elevation profile, then scroll through yearly totals, monthly bars, sport mix and an activity calendar. Dark dusk palette with Strava-style orange, like a fitness app's year wrapped.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141016;--panel:#1e1820;--line:#3a2f3a;--ink:#f6efe9;--mute:#b5a8a6;--acc:#fc5200;--acc2:#ffb27a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;color-scheme:dark}
+h1,h2,.big{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+p{margin:0}.mute{color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+#stage{position:relative;height:min(78vh,760px);min-height:520px;background:radial-gradient(120% 90% at 50% 0%,#3a2433 0%,#141016 70%);overflow:hidden}
+#c{display:block;width:100%;height:100%;touch-action:none}
+.top{position:absolute;left:0;right:0;top:0;padding:22px 20px 40px;background:linear-gradient(#141016e6,#14101600);pointer-events:none}
+.top .wrap{padding:0}
+.top p{margin-top:8px;max-width:640px;color:#e3d6cf}
+.hud{position:absolute;right:16px;top:150px;width:236px;background:#141016c4;backdrop-filter:blur(8px);border:1px solid #ffffff1f;border-radius:14px;padding:14px 16px}
+.hud .ev{font-family:"Barlow Condensed";font-size:22px;font-weight:700;line-height:1.1}
+.hud .pl{font-size:13px;color:var(--mute);margin-bottom:10px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.kv div span{display:block;font-size:13px;color:var(--mute)}
+.kv div b{font-family:"Barlow Condensed";font-size:26px;font-weight:700;line-height:1}
+#prof{width:100%;height:58px;display:block;margin-top:12px}
+.note{font-size:13px;color:var(--acc2);margin-top:8px;min-height:20px}
+.ctrl{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#141016c4;backdrop-filter:blur(8px);border:1px solid #ffffff1f;border-radius:14px;padding:8px 12px}
+.ctrl button,.ctrl select{height:44px;min-width:44px;border-radius:10px;border:1px solid #ffffff2a;background:#2a2129;padding:0 14px;font-size:15px}
+.ctrl button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#play{background:var(--acc);border-color:var(--acc);font-weight:600;width:96px}
+#scrub{flex:1 1 220px;accent-color:var(--acc);height:44px}
+.cams{display:flex;gap:6px}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-size:17px;color:var(--mute);background:#141016}
+.chips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 20px;max-width:1240px;margin:0 auto}
+.chip{flex:none;scroll-snap-align:start;min-height:56px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:8px 14px;text-align:left;display:flex;gap:10px;align-items:center}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.chip b{display:block;font-weight:600;font-size:15px}.chip small{color:var(--mute);font-size:13px}
+.chip[aria-current=true]{border-color:var(--acc);background:#2d1a14}
+section{padding:52px 0;border-top:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px 20px;margin-top:22px}
+.nums div .big{font-size:clamp(40px,5vw,60px);color:var(--ink)}
+.band .nums div .big{color:#1b0a02}
+.nums div span{display:block;color:var(--mute);font-size:15px}
+.band{background:var(--acc);color:#1b0a02}
+.band .mute{color:#3a1605}
+.band section{border:0}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:24px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.hud{top:auto;bottom:150px;right:10px;width:200px;padding:10px 12px}.hud .kv div b{font-size:21px}#prof{display:none}.top p{display:none}}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:230px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px}
+.months .bar{background:#ffffff26;border-radius:6px 6px 2px 2px;position:relative}
+.months .bar.r{background:var(--acc)}
+.months .v{font-size:13px;color:var(--mute);margin-bottom:4px}
+.months .l{margin-top:6px;color:var(--mute)}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sp{display:grid;gap:10px}
+.sp .row{display:grid;grid-template-columns:110px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:15px}
+.sp .track{height:14px;background:#ffffff12;border-radius:7px;overflow:hidden}
+.sp .fill{height:100%;background:var(--acc2);border-radius:7px}
+.sp .row:first-child .fill{background:var(--acc)}
+.sp .n{text-align:right;color:var(--mute)}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;margin-top:22px;overflow-x:auto;padding-bottom:6px}
+.cal i{width:14px;height:14px;border-radius:3px;background:#2a2129}
+.cal i.x{background:transparent}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(230px,1fr));gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:24px;padding-bottom:8px}
+.card{scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--c)}
+.card h3{margin:0;font-family:"Barlow Condensed";font-size:26px;line-height:1.05}
+.card .d{color:var(--mute);font-size:14px}
+.card dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.card dt{font-size:13px;color:var(--mute)}.card dd{margin:0;font-family:"Barlow Condensed";font-size:24px;font-weight:700}
+.card p{font-size:15px;color:#e3d6cf}
+.card button{margin-top:auto;height:44px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:600}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div id="stage">
+    <canvas id="c" aria-label="3D replay of the selected race on real terrain"></canvas>
+    <div class="top"><div class="wrap">
+      <h1>2026: 1,350 km, 401 sessions, and five days on the mountain</h1>
+      <p>Each race below replays on real terrain from your GPS track. The orange runner is you.</p>
+    </div></div>
+    <div class="hud" aria-live="polite">
+      <div class="ev" id="hEv">–</div><div class="pl" id="hPl"></div>
+      <div class="kv">
+        <div><span>Distance</span><b id="hD">0.0 km</b></div>
+        <div><span>Race clock</span><b id="hT">0:00</b></div>
+        <div><span>Altitude</span><b id="hA">– m</b></div>
+        <div><span>Heart rate</span><b id="hH">–</b></div>
+      </div>
+      <canvas id="prof"></canvas>
+      <div class="note" id="hN"></div>
+    </div>
+    <div class="ctrl">
+      <button id="play" type="button">Pause</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Race progress">
+      <select id="speed" aria-label="Replay speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      <div class="cams" role="group" aria-label="Camera">
+        <button type="button" data-cam="chase" aria-pressed="true">Chase</button>
+        <button type="button" data-cam="orbit" aria-pressed="false">Orbit</button>
+        <button type="button" data-cam="map" aria-pressed="false">Map</button>
+      </div>
+    </div>
+    <div id="load">Loading terrain…</div>
+  </div>
+  <nav class="chips" id="chips" aria-label="Choose a race"></nav>
+</header>
+
+<div class="band"><section><div class="wrap">
+  <h2>The year in numbers</h2>
+  <p class="mute">Everything on Strava from 1 January to 31 December 2026.</p>
+  <div class="nums" id="nums"></div>
+</div></section></div>
+
+<section><div class="wrap">
+  <h2>May had the most kilometres, September the most climbing</h2>
+  <p class="mute">Running and trail kilometres per month. Orange bars are months with more than 1,000 m climbed on foot, labelled with the total.</p>
+  <div class="two">
+    <div><div class="months" id="months"></div>
+      <div class="leg"><span><i style="background:var(--acc)"></i>1,000+ m climbed</span><span><i style="background:#ffffff40"></i>Mostly flat month</span></div></div>
+    <div><h3 style="margin:0 0 14px;font-size:18px">Hours by sport</h3><div class="sp" id="sports"></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 id="calT">Active on 284 of 365 days</h2>
+  <p class="mute">Each square is a day; brighter means more minutes moving.</p>
+  <div class="cal" id="cal" role="img" aria-label="Activity calendar for 2026"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>The five races of 2026</h2>
+  <p class="mute">Picked for distance, climbing and story. Tap one to replay it in 3D.</p>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<footer><div class="wrap">Activity data and GPS tracks from Strava. Terrain from open elevation tiles (about 15–20 m resolution), shown 1.4× taller so the slopes read on screen. The runner's altitude and heart rate in the panel are the values your watch recorded.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const hms=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h+':'+String(m).padStart(2,'0')};
+const SLUG=['coast','gede','binloop','welirang','merbabu'];
+const STORY=[
+ 'Night start at 20:00 on Parangtritis beach. 53.8 km through the southern hills, finishing the next morning.',
+ 'Up Gede from about 1,350 m to roughly 2,950 m and back down, over 11 hours on the mountain.',
+ 'The longest day of the year: 61.9 km of road laps and 59 personal records along the way.',
+ 'Mantra116 from the Prigen foothills to Welirang summit at 3,147 m. The trail from your coach video.',
+ 'Two climbs past 3,100 m and the most climbing of the year (+3,291 m) before stopping at 30.3 km. Unfinished business for 2027.'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- three ----------
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2)); R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene(); const FOG=new THREE.Color('#1c1420'); S.fog=new THREE.FogExp2(FOG,0.0011);
+const C=new THREE.PerspectiveCamera(48,1,1,8000);
+const OC=new THREE.OrbitControls(C,R.domElement); OC.enableDamping=true; OC.enabled=false; OC.maxPolarAngle=1.45;
+S.add(new THREE.HemisphereLight('#d6e2ff','#3a2414',0.65));
+const sun=new THREE.DirectionalLight('#ffd9b8',1.05); sun.position.set(-500,600,-260); S.add(sun);
+// sky dome
+const sky=new THREE.Mesh(new THREE.SphereGeometry(4000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 p;void main(){float h=clamp(p.y,0.,1.);vec3 a=vec3(.11,.08,.13),b=vec3(.55,.24,.2),c=vec3(.07,.06,.12);vec3 col=mix(b,a,smoothstep(0.,.18,h));col=mix(col,c,smoothstep(.18,.7,h));gl_FragColor=vec4(col,1.);}'}));
+S.add(sky);
+const stars=new THREE.BufferGeometry(),sp=[];
+for(let i=0;i<900;i++){const t=Math.random()*6.283,u=.25+Math.random()*.75,r=3600;sp.push(Math.cos(t)*r*Math.sqrt(1-u*u),u*r,Math.sin(t)*r*Math.sqrt(1-u*u))}
+stars.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));
+S.add(new THREE.Points(stars,new THREE.PointsMaterial({color:'#fff3e6',size:3,sizeAttenuation:false,fog:false,transparent:true,opacity:.7})));
+
+// runner
+const runner=new THREE.Group(),RM=new THREE.MeshStandardMaterial({color:'#fc5200',emissive:'#fc5200',emissiveIntensity:.55,roughness:.5});
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.9,.7,3.2,10),RM); body.position.y=5.2; runner.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.85,14,10),RM); head.position.y=7.5; runner.add(head);
+const limb=(x,y,len)=>{const g=new THREE.Group();g.position.set(x,y,0);const m=new THREE.Mesh(new THREE.CylinderGeometry(.32,.28,len,8),RM);m.position.y=-len/2;g.add(m);runner.add(g);return g};
+const legL=limb(-.45,3.7,3.6),legR=limb(.45,3.7,3.6),armL=limb(-1.15,6.6,2.6),armR=limb(1.15,6.6,2.6);
+const glow=new THREE.PointLight('#ff7a2e',1.1,45); glow.position.y=6; runner.add(glow);
+const ring=new THREE.Mesh(new THREE.RingGeometry(2.4,3.1,40),new THREE.MeshBasicMaterial({color:'#ffb27a',transparent:true,opacity:.8,side:THREE.DoubleSide,fog:false}));
+ring.rotation.x=-Math.PI/2; ring.position.y=.4; runner.add(ring);
+runner.scale.setScalar(1.25); S.add(runner);
+
+let world=null,D=null,ev=null,curve=null,hgt=null,N=0,UNIT=1,EX=1.4,BASE=0,tube2=null,segs=0,radial=8;
+let prog=0,playing=!reduce,speed=1,cam='chase',phase=0,fly=0,profImg=null;
+const H=(x,z)=>{const g=(N-1)/1000;let u=(x+500)*g,v=(z+500)*g;u=Math.max(0,Math.min(N-1.001,u));v=Math.max(0,Math.min(N-1.001,v));
+ const i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j,a=hgt[j*N+i],b=hgt[j*N+i+1],c=hgt[(j+1)*N+i],d=hgt[(j+1)*N+i+1];
+ return a*(1-fu)*(1-fv)+b*fu*(1-fv)+c*(1-fu)*fv+d*fu*fv};
+const RAMP=[[-5,'#1f5370'],[1.5,'#244f66'],[3,'#cdb57f'],[12,'#4f7a38'],[400,'#557f36'],[1100,'#5d6d31'],[1900,'#5b5533'],[2500,'#6d5a45'],[2900,'#7d7369'],[3150,'#9a8f84'],[3400,'#b3aaa0']].map(([h,c])=>[h,new THREE.Color(c)]);
+const ramp=m=>{for(let k=1;k<RAMP.length;k++)if(m<=RAMP[k][0]){const [h0,c0]=RAMP[k-1],[h1,c1]=RAMP[k];return c0.clone().lerp(c1,Math.max(0,(m-h0)/(h1-h0)))}return RAMP[RAMP.length-1][1].clone()};
+function label(text,sub,col){const cv=document.createElement('canvas');cv.width=512;cv.height=160;const x=cv.getContext('2d');
+ x.fillStyle='rgba(20,16,22,.86)';x.beginPath();x.roundRect?x.roundRect(8,8,496,110,22):x.rect(8,8,496,110);x.fill();
+ x.fillStyle=col;x.fillRect(8,8,14,110);x.fillStyle='#fff';x.font='700 50px "Barlow Condensed",sans-serif';x.fillText(text,38,62);
+ x.fillStyle='#d8c9c2';x.font='500 30px Inter,sans-serif';x.fillText(sub,38,102);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,fog:false}));s.scale.set(64,20,1);s.renderOrder=9;labels.push(s);return s}
+
+function load(k){
+ if(world){S.remove(world);world.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&(o.material.map&&o.material.map.dispose(),o.material.dispose())})}
+ ev=D.events[k]; world=new THREE.Group(); S.add(world); labels.length=0;
+ const g=ev.grid; N=g.n; UNIT=g.size/1000; BASE=g.hmin;
+ const raw=Uint8Array.from(atob(g.h),c=>c.charCodeAt(0)), q=new Uint16Array(raw.buffer);
+ const relief=g.hmax-g.hmin; EX=relief<150?3:1.4;
+ hgt=new Float32Array(N*N); const meters=new Float32Array(N*N);
+ for(let i=0;i<N*N;i++){meters[i]=q[i]/65535*relief+g.hmin; hgt[i]=(meters[i]-BASE)/UNIT*EX}
+ const geo=new THREE.PlaneGeometry(1000,1000,N-1,N-1); geo.rotateX(-Math.PI/2);
+ const P=geo.attributes.position, col=new Float32Array(N*N*3), L=new THREE.Vector3(-.55,.7,-.4).normalize(), cell=1000/(N-1);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const id=j*N+i;P.setY(id,hgt[id]);
+  const hx=hgt[j*N+Math.min(N-1,i+1)]-hgt[j*N+Math.max(0,i-1)],hz=hgt[Math.min(N-1,j+1)*N+i]-hgt[Math.max(0,j-1)*N+i];
+  const n=new THREE.Vector3(-hx,2*cell,-hz).normalize(); const sh=Math.max(0,n.dot(L))*.85+.3;
+  const c=ramp(meters[id]).multiplyScalar(sh*(0.85+0.15*n.y)); col.set([c.r,c.g,c.b],id*3)}
+ geo.setAttribute('color',new THREE.BufferAttribute(col,3)); geo.computeVertexNormals();
+ world.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true})));
+ // skirt base
+ const base=new THREE.Mesh(new THREE.BoxGeometry(1000,30,1000),new THREE.MeshLambertMaterial({color:'#211a22'}));base.position.y=-15.5;world.add(base);
+ if(g.hmin<=0.5){const w=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),new THREE.MeshStandardMaterial({color:'#2b6c8c',transparent:true,opacity:.75,roughness:.25,metalness:.2}));w.rotation.x=-Math.PI/2;w.position.y=(0-BASE)/UNIT*EX+.3;world.add(w)}
+ // route
+ const pts=ev.route.map(r=>{const x=r[0]/UNIT,z=r[1]/UNIT;return new THREE.Vector3(x,H(x,z)+1.6,z)});
+ const cp=pts.filter((p,i)=>i===0||p.distanceTo(pts[i-1])>.8); curve=new THREE.CatmullRomCurve3(cp,false,'catmullrom',.3); segs=cp.length*3;
+ const tg=new THREE.TubeGeometry(curve,segs,.7,radial,false);
+ world.add(new THREE.Mesh(tg,new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.42})));
+ tube2=new THREE.Mesh(new THREE.TubeGeometry(curve,segs,1.05,radial,false),new THREE.MeshBasicMaterial({color:ev.color,fog:false})); world.add(tube2);
+ // markers
+ const st=label('Start',ev.date,ev.color); st.position.copy(pts[0]).add(new THREE.Vector3(0,22,0)); world.add(st);
+ let mi=0; ev.route.forEach((r,i)=>{if(r[2]>ev.route[mi][2])mi=i});
+ if(ev.route[mi][2]>500){const s=label(fmt(ev.route[mi][2])+' m','Highest point',ev.color);s.position.copy(pts[mi]).add(new THREE.Vector3(0,26,0));world.add(s)}
+ const last=ev.route[ev.route.length-1];
+ if(/DNF/.test(ev.title)){const s=label('DNF · '+fmt(last[5]/1000,1)+' km','+'+fmt(ev.gain)+' m climbed',ev.color);s.position.copy(pts[pts.length-1]).add(new THREE.Vector3(0,34,0));world.add(s)}
+ S.fog.density=0.0011;
+ // HUD
+ $('#hEv').textContent=ev.title; $('#hPl').textContent=ev.place+' · '+new Date(ev.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'});
+ document.querySelectorAll('.chip').forEach((c,i)=>c.setAttribute('aria-current',i===k));
+ drawProfBase(); prog=0; fly=1; if(cam==='map')setMap();
+ if(location.hash.slice(1)!==SLUG[k])history.replaceState(null,'','#'+SLUG[k]);
+}
+function idxAt(p){const r=ev.route,T=r[r.length-1][4]*p;let lo=0,hi=r.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(r[m][4]<=T)lo=m;else hi=m}
+ const f=(T-r[lo][4])/Math.max(1,r[hi][4]-r[lo][4]);return [lo,hi,Math.max(0,Math.min(1,f))]}
+function drawProfBase(){const cv=$('#prof'),w=cv.clientWidth||200,h=cv.clientHeight||58;cv.width=w*2;cv.height=h*2;const x=cv.getContext('2d');x.scale(2,2);
+ const r=ev.route,D2=r[r.length-1][5],lo=Math.min(...r.map(a=>a[2])),hi=Math.max(...r.map(a=>a[2]))+1;
+ x.beginPath();x.moveTo(0,h);r.forEach(a=>x.lineTo(a[5]/D2*w,h-4-(a[2]-lo)/(hi-lo)*(h-10)));x.lineTo(w,h);x.closePath();x.fillStyle='rgba(255,255,255,.14)';x.fill();
+ profImg={w,h,D2,lo,hi}}
+function drawProf(d,alt){const cv=$('#prof'),x=cv.getContext('2d'),{w,h,D2,lo,hi}=profImg;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv.width,cv.height);x.scale(2,2);
+ const r=ev.route;x.beginPath();x.moveTo(0,h);r.forEach(a=>x.lineTo(a[5]/D2*w,h-4-(a[2]-lo)/(hi-lo)*(h-10)));x.lineTo(w,h);x.closePath();x.fillStyle='rgba(255,255,255,.13)';x.fill();
+ x.save();x.beginPath();x.rect(0,0,d/D2*w,h);x.clip();x.beginPath();x.moveTo(0,h);r.forEach(a=>x.lineTo(a[5]/D2*w,h-4-(a[2]-lo)/(hi-lo)*(h-10)));x.lineTo(w,h);x.closePath();x.fillStyle=ev.color;x.globalAlpha=.85;x.fill();x.restore();
+ const px=d/D2*w,py=h-4-(alt-lo)/(hi-lo)*(h-10);x.fillStyle='#fff';x.beginPath();x.arc(px,py,3.5,0,7);x.fill()}
+function setMap(){C.position.set(0,820,760);C.lookAt(0,0,0)}
+
+const tmp=new THREE.Vector3(),look=new THREE.Vector3(),camT=new THREE.Vector3(),clock=new THREE.Clock();
+let lastHud=0;const labels=[];
+function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());if(!ev)return;
+ if(playing){prog+=dt/(60/speed);if(prog>=1){prog=1;playing=false;$('#play').textContent='Replay'}}
+ const [a,b,f]=idxAt(prog),r=ev.route,d=r[a][5]+(r[b][5]-r[a][5])*f,u=Math.max(0,Math.min(.9999,d/r[r.length-1][5]));
+ const pos=curve.getPointAt(u),tan=curve.getTangentAt(u);tan.y=0;tan.normalize();
+ runner.position.set(pos.x,H(pos.x,pos.z),pos.z);runner.rotation.y=Math.atan2(tan.x,tan.z);
+ phase+=dt*(playing?11:0);const s=Math.sin(phase)*.75;legL.rotation.x=s;legR.rotation.x=-s;armL.rotation.x=-s*.8;armR.rotation.x=s*.8;body.position.y=5.2+Math.abs(Math.cos(phase))*.25;
+ ring.scale.setScalar(1+(Math.sin(clock.elapsedTime*4)+1)*.18);
+ tube2.geometry.setDrawRange(0,Math.floor(u*segs)*radial*6);
+ if(cam==='chase'){camT.copy(runner.position).addScaledVector(tan,-120).add(tmp.set(0,72,0));
+  const k=fly>0?.035:.08;C.position.lerp(camT,k);fly=Math.max(0,fly-dt*.5);look.lerp(tmp.copy(runner.position).addScaledVector(tan,40),.12);C.lookAt(look)}
+ else if(cam==='orbit'){OC.target.lerp(runner.position,.1);OC.update()}
+ const gy=C.position.y-H(C.position.x,C.position.z);if(cam!=='map'&&gy<8)C.position.y+=8-gy;
+ for(const l of labels){const dd=l.position.distanceTo(C.position);l.visible=dd>140;l.scale.set(dd*.11,dd*.034,1)}
+ runner.scale.setScalar(cam==='map'?4:1.25);
+ R.render(S,C);
+ const now=performance.now();if(now-lastHud>90){lastHud=now;const alt=r[a][2]+(r[b][2]-r[a][2])*f,hr=Math.round(r[a][3]+(r[b][3]-r[a][3])*f),t=r[a][4]+(r[b][4]-r[a][4])*f;
+  $('#hD').textContent=fmt(d/1000,1)+' km';$('#hT').textContent=hms(t);$('#hA').textContent=fmt(alt)+' m';$('#hH').textContent=hr>40?hr+' bpm':'–';
+  $('#scrub').value=Math.round(prog*1000);drawProf(d,alt);
+  let note='';if(prog>=1)note=/DNF/.test(ev.title)?'Stopped at '+fmt(d/1000,1)+' km. Next year: finish it.':'Finished in '+hms(ev.elapsed)+'. Gas terus SiksoKonco!';
+  else if(Math.abs(alt-Math.max(...r.map(x=>x[2])))<25&&alt>1000)note='Near the top. Keep it up!';
+  $('#hN').textContent=note}}
+function size(){const st=$('#stage');R.setSize(st.clientWidth,st.clientHeight,false);C.aspect=st.clientWidth/st.clientHeight;C.updateProjectionMatrix();if(ev)drawProfBase()}
+new ResizeObserver(size).observe($('#stage'));
+
+// controls
+$('#play').addEventListener('click',()=>{if(prog>=1)prog=0;playing=!playing;$('#play').textContent=playing?'Pause':'Play'});
+$('#scrub').addEventListener('input',e=>{prog=e.target.value/1000;if(prog<1&&$('#play').textContent==='Replay')$('#play').textContent=playing?'Pause':'Play'});
+$('#speed').addEventListener('change',e=>speed=+e.target.value);
+document.querySelectorAll('[data-cam]').forEach(b=>b.addEventListener('click',()=>{cam=b.dataset.cam;document.querySelectorAll('[data-cam]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ OC.enabled=cam!=='chase';if(cam==='map'){setMap();OC.target.set(0,0,0);OC.update()}if(cam==='orbit'){OC.target.copy(runner.position)}if(cam==='chase')fly=1}));
+addEventListener('hashchange',()=>{const k=SLUG.indexOf(location.hash.slice(1));if(k>=0&&D&&D.events[k]!==ev)load(k)});
+
+// ---------- page ----------
+function page(){
+ const y=D.year;
+ $('#chips').innerHTML=D.events.map((e,i)=>`<button class="chip" type="button" data-k="${i}"><i style="background:${e.color}"></i><span><b>${esc(e.title)}</b><small>${fmt(e.dist,1)} km · +${fmt(e.gain)} m</small></span></button>`).join('');
+ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){load(+b.dataset.k);playing=!reduce;$('#play').textContent=playing?'Pause':'Play'}});
+ const N=[[fmt(y.runkm,1),'km running and trail'],[fmt(y.rungain),'m climbed on foot'],[fmt(y.n),'activities'],[fmt(y.hours),'hours moving'],[fmt(y.prs),'personal records'],[fmt(y.cal),'kcal burned']];
+ $('#nums').innerHTML=N.map(([b,s])=>`<div><div class="big">${b}</div><span>${s}</span></div>`).join('');
+ const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],mx=Math.max(...y.month.map(m=>m[0]));
+ $('#months').innerHTML=y.month.map((m,i)=>`<div><span class="v">${m[1]>1000?'+'+fmt(m[1]/1000,1)+'k m':''}</span><div class="bar ${m[1]>1000?'r':''}" style="height:${m[0]/mx*78}%" title="${fmt(m[0],1)} km, +${fmt(m[1])} m"></div><span class="l">${M[i]}<br><b>${fmt(m[0])}</b></span></div>`).join('');
+ const NM={WeightTraining:'Strength',Run:'Run',Soccer:'Football',TrailRun:'Trail run',Walk:'Walk',Workout:'Workout',Swim:'Swim',StairStepper:'Stairs'},hx=y.sports[0].h;
+ $('#sports').innerHTML=y.sports.map(s=>`<div class="row"><span>${esc(NM[s.k]||s.k)}</span><div class="track"><div class="fill" style="width:${s.h/hx*100}%"></div></div><span class="n">${fmt(s.h)} h</span></div>`).join('');
+ const start=new Date(2026,0,1),off=(start.getDay()+6)%7,cells=[];const vals=Object.values(y.daymin),cap=120;
+ for(let i=0;i<off;i++)cells.push('<i class="x"></i>');
+ for(let d=new Date(start);d.getFullYear()===2026;d.setDate(d.getDate()+1)){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),m=y.daymin[k]||0;
+  const a=m?.25+.75*Math.min(1,m/cap):0;cells.push(`<i title="${k}: ${m} min" style="${m?`background:rgba(252,82,0,${a.toFixed(2)})`:''}"></i>`)}
+ $('#cal').innerHTML=cells.join(''); $('#calT').textContent=`Active on ${y.days} of 365 days`;
+ $('#cards').innerHTML=D.events.map((e,i)=>`<article class="card" style="--c:${e.color}"><div class="d">${new Date(e.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})} · ${esc(e.place)}</div><h3>${esc(e.title)}</h3>
+  <dl><div><dt>Distance</dt><dd>${fmt(e.dist,1)} km</dd></div><div><dt>Climb</dt><dd>+${fmt(e.gain)} m</dd></div><div><dt>Time</dt><dd>${hms(e.elapsed)}</dd></div><div><dt>PRs</dt><dd>${e.prs}</dd></div></dl>
+  <p>${esc(STORY[i])}</p><button type="button" data-k="${i}">Replay in 3D</button></article>`).join('');
+ $('#cards').addEventListener('click',e=>{const b=e.target.closest('button');if(b){load(+b.dataset.k);playing=true;$('#play').textContent='Pause';scrollTo({top:0,behavior:reduce?'auto':'smooth'})}});
+}
+
+(async()=>{
+ try{const res=await fetch('data.json'),rd=res.body.getReader();let got=0,parts=[];
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#load').textContent='Loading terrain… '+fmt(got/1024)+' KB'}
+  D=JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+ }catch(e){$('#load').textContent='Could not load the race data.';return}
+ page(); size(); const k=Math.max(0,SLUG.indexOf(location.hash.slice(1)));load(k<0?0:k);
+ $('#play').textContent=playing?'Pause':'Play'; $('#load').remove(); frame();
+})();
+}
+</script>
+</body>
+</html>
