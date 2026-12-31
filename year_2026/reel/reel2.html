@@ -1,0 +1,162 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>reel2</title>
+<style>
+@font-face{font-family:UB;src:url(ub800.woff2)}@font-face{font-family:BS;src:url(bs900.woff2)}
+@font-face{font-family:MR;src:url(manrope-latin-500-normal.woff2)}@font-face{font-family:MRB;src:url(manrope-latin-700-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0e0b10;color:#f6efe9;font-family:MR}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+.o{position:absolute;left:0;right:0}
+#dim{inset:0;background:#0e0b10}
+#shade{top:0;height:560px;background:linear-gradient(#0e0b10e0,#0e0b1000)}
+#tag{top:72px;padding:0 64px;display:flex;justify-content:space-between;font:28px MRB;letter-spacing:3px;color:#ffd7bf}
+#tag b{color:#ff5a1f}
+#title{top:150px;padding:0 64px}
+#title .no{font:120px/0.85 BS;color:#ff5a1f}
+#title h1{font:68px/1.02 UB;margin:10px 0 0;text-shadow:0 4px 24px #0009;letter-spacing:-1px}
+#title p{font:34px MR;margin:18px 0 0;color:#eadbd3;text-shadow:0 2px 12px #000a}
+#title i{display:inline-block;width:24px;height:24px;border-radius:50%;margin-right:14px;vertical-align:2px}
+#hud{top:1270px;margin:0 48px;padding:30px 36px;background:#0e0b10cc;border:2px solid #ffffff22;border-radius:34px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.g span{display:block;font:24px MRB;color:#b5a8a6;letter-spacing:1px}.g b{font:70px/0.95 BS;white-space:nowrap}
+#prof{display:block;width:100%;height:120px;margin-top:20px}
+#stamp{top:720px;text-align:center;font:240px/0.9 BS;color:#fff;text-shadow:0 8px 40px #000c}
+#stamp small{display:block;font:40px MRB;color:#ffd7bf;margin-top:16px}
+#scene{inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 80px}
+.big{font:340px/0.82 BS;color:#fff;letter-spacing:-4px}
+.big.o2{color:#ff5a1f}
+.unit{font:64px/1.05 UB;color:#fff;margin-top:18px;letter-spacing:-1px}
+.sub{font:40px/1.35 MR;color:#eadbd3;margin-top:22px}
+.kick{font:30px MRB;letter-spacing:4px;color:#ff5a1f;margin-bottom:26px}
+.ty{font:118px/1.0 UB;letter-spacing:-3px}
+.ty em{font-style:normal;color:#ff5a1f}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;align-items:end;height:620px;margin-top:40px}
+.months div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.months .bar{background:#ffffff40;border-radius:12px 12px 4px 4px}.months .bar.r{background:#ff5a1f}
+.months .l{font:26px MRB;color:#b5a8a6;margin-top:12px}.months .v{font:34px BS;color:#fff;margin-bottom:8px}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:5px;margin-top:40px;width:920px}
+.cal i{width:12.5px;height:12.5px;border-radius:3px;background:#2a2129}
+#flash{inset:0;background:#ff5a1f;opacity:0}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="dim" class="o"></div>
+<div id="shade" class="o"></div><div id="tag" class="o"><span><b>SIKSOKONCO</b> · 2026</span><span id="cnt"></span></div>
+<div id="title" class="o"><div class="no" id="tno"></div><h1 id="tt"></h1><p id="tp"></p></div>
+<div id="hud" class="o"><div class="g"><div><span>DISTANCE</span><b id="hD"></b></div><div><span>ALTITUDE</span><b id="hA"></b></div><div><span>CLOCK</span><b id="hT"></b></div><div><span>HEART</span><b id="hH"></b></div></div><canvas id="prof" width="1912" height="240"></canvas></div>
+<div id="stamp" class="o"></div>
+<div id="scene" class="o"></div>
+<div id="flash" class="o"></div>
+<script src="three.min.js"></script>
+<script>
+{
+
+const $=s=>document.querySelector(s),fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const hms=s=>{s=Math.round(s);return Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eo=t=>1-Math.pow(1-t,3);
+const R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920,false);R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.fog=new THREE.FogExp2('#1c1420',0.00085);
+const C=new THREE.PerspectiveCamera(52,1080/1920,1,9000);
+S.add(new THREE.HemisphereLight('#d6e2ff','#3a2414',0.65));const sun=new THREE.DirectionalLight('#ffd9b8',1.05);sun.position.set(-500,600,-260);S.add(sun);
+S.add(new THREE.Mesh(new THREE.SphereGeometry(4000,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
+ vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:'varying vec3 p;void main(){float h=clamp(p.y,0.,1.);vec3 a=vec3(.11,.08,.13),b=vec3(.55,.24,.2),c=vec3(.07,.06,.12);vec3 col=mix(b,a,smoothstep(0.,.18,h));col=mix(col,c,smoothstep(.18,.7,h));gl_FragColor=vec4(col,1.);}'})));
+const sg=new THREE.BufferGeometry(),sp=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let i=0;i<900;i++){const t=rnd()*6.283,u=.25+rnd()*.75,r=3600;sp.push(Math.cos(t)*r*Math.sqrt(1-u*u),u*r,Math.sin(t)*r*Math.sqrt(1-u*u))}
+sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));S.add(new THREE.Points(sg,new THREE.PointsMaterial({color:'#fff3e6',size:3,sizeAttenuation:false,fog:false,transparent:true,opacity:.7})));
+const runner=new THREE.Group(),RM=new THREE.MeshStandardMaterial({color:'#fc5200',emissive:'#fc5200',emissiveIntensity:.6,roughness:.5});
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.9,.7,3.2,10),RM);body.position.y=5.2;runner.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.85,14,10),RM);head.position.y=7.5;runner.add(head);
+const limb=(x,y,l)=>{const g=new THREE.Group();g.position.set(x,y,0);const m=new THREE.Mesh(new THREE.CylinderGeometry(.32,.28,l,8),RM);m.position.y=-l/2;g.add(m);runner.add(g);return g};
+const legL=limb(-.45,3.7,3.6),legR=limb(.45,3.7,3.6),armL=limb(-1.15,6.6,2.6),armR=limb(1.15,6.6,2.6);
+const glow=new THREE.PointLight('#ff7a2e',1.1,45);glow.position.y=6;runner.add(glow);
+const ring=new THREE.Mesh(new THREE.RingGeometry(2.4,3.1,40),new THREE.MeshBasicMaterial({color:'#ffb27a',transparent:true,opacity:.8,side:THREE.DoubleSide,fog:false}));ring.rotation.x=-Math.PI/2;ring.position.y=.4;runner.add(ring);
+S.add(runner);
+const RAMP=[[-5,'#1f5370'],[1.5,'#244f66'],[3,'#cdb57f'],[12,'#4f7a38'],[400,'#557f36'],[1100,'#5d6d31'],[1900,'#5b5533'],[2500,'#6d5a45'],[2900,'#7d7369'],[3150,'#9a8f84'],[3400,'#b3aaa0']].map(([h,c])=>[h,new THREE.Color(c)]);
+const ramp=m=>{for(let k=1;k<RAMP.length;k++)if(m<=RAMP[k][0]){const[h0,c0]=RAMP[k-1],[h1,c1]=RAMP[k];return c0.clone().lerp(c1,cl((m-h0)/(h1-h0)))}return RAMP[RAMP.length-1][1].clone()};
+function build(ev){const w={ev,g:new THREE.Group()};const g=ev.grid,N=g.n,U=g.size/1000,rel=g.hmax-g.hmin,EX=1.4;
+ const raw=Uint8Array.from(atob(g.h),c=>c.charCodeAt(0)),q=new Uint16Array(raw.buffer),hg=new Float32Array(N*N),me=new Float32Array(N*N);
+ for(let i=0;i<N*N;i++){me[i]=q[i]/65535*rel+g.hmin;hg[i]=(me[i]-g.hmin)/U*EX}
+ w.H=(x,z)=>{const s=(N-1)/1000;let u=cl((x+500)*s,0,N-1.001),v=cl((z+500)*s,0,N-1.001);const i=Math.floor(u),j=Math.floor(v),fu=u-i,fv=v-j;
+  return hg[j*N+i]*(1-fu)*(1-fv)+hg[j*N+i+1]*fu*(1-fv)+hg[(j+1)*N+i]*(1-fu)*fv+hg[(j+1)*N+i+1]*fu*fv};
+ const geo=new THREE.PlaneGeometry(1000,1000,N-1,N-1);geo.rotateX(-Math.PI/2);const P=geo.attributes.position,col=new Float32Array(N*N*3),L=new THREE.Vector3(-.55,.7,-.4).normalize(),cell=1000/(N-1);
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const id=j*N+i;P.setY(id,hg[id]);const hx=hg[j*N+Math.min(N-1,i+1)]-hg[j*N+Math.max(0,i-1)],hz=hg[Math.min(N-1,j+1)*N+i]-hg[Math.max(0,j-1)*N+i];
+  const n=new THREE.Vector3(-hx,2*cell,-hz).normalize(),c=ramp(me[id]).multiplyScalar((Math.max(0,n.dot(L))*.85+.3)*(.85+.15*n.y));col.set([c.r,c.g,c.b],id*3)}
+ geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeVertexNormals();w.g.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true})));
+ const base=new THREE.Mesh(new THREE.BoxGeometry(1000,30,1000),new THREE.MeshLambertMaterial({color:'#211a22'}));base.position.y=-15.5;w.g.add(base);
+ if(g.hmin<=.5){const wa=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),new THREE.MeshStandardMaterial({color:'#2b6c8c',transparent:true,opacity:.75,roughness:.25,metalness:.2}));wa.rotation.x=-Math.PI/2;wa.position.y=-g.hmin/U*EX+.3;w.g.add(wa)}
+ const pts=ev.route.map(r=>{const x=r[0]/U,z=r[1]/U;return new THREE.Vector3(x,w.H(x,z)+1.6,z)}),cp=pts.filter((p,i)=>i===0||p.distanceTo(pts[i-1])>.8);
+ w.curve=new THREE.CatmullRomCurve3(cp,false,'catmullrom',.3);w.segs=cp.length*3;
+ w.g.add(new THREE.Mesh(new THREE.TubeGeometry(w.curve,w.segs,.8,8,false),new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.42})));
+ w.t2=new THREE.Mesh(new THREE.TubeGeometry(w.curve,w.segs,1.25,8,false),new THREE.MeshBasicMaterial({color:ev.color,fog:false}));w.g.add(w.t2);
+ const bb=new THREE.Box3().setFromPoints(cp);w.center=bb.getCenter(new THREE.Vector3());w.rad=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z)/2;
+ w.g.visible=false;S.add(w.g);return w}
+let D,W=[],cur=null;const look=new THREE.Vector3(),cam=new THREE.Vector3(),tmp=new THREE.Vector3();
+function show(w){W.forEach(x=>x.g.visible=x===w);cur=w}
+function state(w,p){const r=w.ev.route,T=r[r.length-1][4]*p;let lo=0,hi=r.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(r[m][4]<=T)lo=m;else hi=m}
+ const f=cl((T-r[lo][4])/Math.max(1,r[hi][4]-r[lo][4])),L=(i)=>r[lo][i]+(r[hi][i]-r[lo][i])*f,d=L(5),u=cl(d/r[r.length-1][5],0,.9999);
+ const pos=w.curve.getPointAt(u),tan=w.curve.getTangentAt(u);tan.y=0;tan.normalize();return{d,u,alt:L(2),hr:L(3),t:L(4),pos,tan}}
+function overview(w,ang,hgt=820,rr=null){const R2=rr||900;return new THREE.Vector3(w.center.x+Math.sin(ang)*R2,hgt,w.center.z+Math.cos(ang)*R2)}
+function prof(w,d,alt){const cv=$('#prof'),x=cv.getContext('2d'),W2=cv.width,H2=cv.height,r=w.ev.route,D2=r[r.length-1][5],lo=Math.min(...r.map(a=>a[2])),hi=Math.max(...r.map(a=>a[2]))+1;
+ x.clearRect(0,0,W2,H2);const path=()=>{x.beginPath();x.moveTo(0,H2);r.forEach(a=>x.lineTo(a[5]/D2*W2,H2-8-(a[2]-lo)/(hi-lo)*(H2-24)));x.lineTo(W2,H2);x.closePath()};
+ path();x.fillStyle='rgba(255,255,255,.14)';x.fill();x.save();x.beginPath();x.rect(0,0,d/D2*W2,H2);x.clip();path();x.fillStyle=w.ev.color;x.fill();x.restore();
+ x.fillStyle='#fff';x.beginPath();x.arc(d/D2*W2,H2-8-(alt-lo)/(hi-lo)*(H2-24),9,0,7);x.fill()}
+
+const FPS=30,COLD=8,YEAR=32,RACE=16,Y0=COLD,R0=COLD+YEAR,O0=R0+5*RACE,TOT=150;window.TOTAL=TOT*FPS;
+let smooth=null,phase=0,lastScene='';
+function vis(id,o){const e=$(id);e.style.opacity=o;e.style.display=o>0.01?'':'none'}
+function scene(h,o=1){if(h!==lastScene){$('#scene').innerHTML=h;lastScene=h}vis('#scene',o)}
+const fade=(t,a,b,f=.45)=>cl((t-a)/f)*cl((b-t)/f);
+function backdrop(w,t,ang0,dim){show(w);runner.visible=false;w.t2.geometry.setDrawRange(0,w.segs*48);C.position.copy(overview(w,ang0+t*.07,560,600));C.lookAt(w.center);vis('#dim',dim)}
+function count(v,p,d=0){return fmt(v*eo(cl(p)),d)}
+window.renderAt=function(fi){const t=fi/FPS;['#flash','#stamp','#tag','#shade','#title','#hud'].forEach(i=>vis(i,0));
+ const y=D.year;
+ if(t<COLD){
+  if(t<4){backdrop(W[3],t,.4,1);scene(`<div class="ty" style="opacity:${cl((t-.4)/.5)}">Thank you,</div><div class="ty"><em style="opacity:${cl((t-1.3)/.5)}">2026.</em></div>`,cl((4-t)/.4))}
+  else{const u=t-4;backdrop(W[3],u,.4,1-cl(u/1.2)*.55);scene(`<div class="kick">SIKSOKONCO</div><div class="big o2">2026</div><div class="unit">One year on foot,<br>replayed in 3D.</div>`,cl(u/.6)*cl((COLD-t)/.4))}
+ } else if(t<R0){const u=t-Y0,S=[0,4,8,12,16,20,26,32],k=S.findIndex((s,i)=>u>=s&&u<S[i+1]),a=u-S[k],L=S[k+1]-S[k],o=fade(a,0,L,.4);
+  backdrop(W[k%5],u-S[k],k*1.1,.5);
+  const B=[
+   ()=>`<div class="kick">THE YEAR · 01</div><div class="big">${count(y.n,a/1.6)}</div><div class="unit">sessions</div><div class="sub">${count(y.hours,a/1.6)} hours moving, on ${y.days} different days.</div>`,
+   ()=>`<div class="kick">THE YEAR · 02</div><div class="big">${count(y.km,a/1.6)}</div><div class="unit">kilometres</div><div class="sub">Run, trail, walk, football and swim, all added up.</div>`,
+   ()=>`<div class="kick">THE YEAR · 03</div><div class="big o2">${count(y.runkm,a/1.6,1)}</div><div class="unit">km run &amp; trail</div><div class="sub">${y.runs} runs. ${fmt(D.events[2].dist,1)} km in a single day at Binloop.</div>`,
+   ()=>`<div class="kick">THE YEAR · 04</div><div class="big o2">${count(y.rungain,a/1.6)}</div><div class="unit">metres climbed</div><div class="sub">More than 1.5× Everest, from sea level, on your own feet.</div>`,
+   ()=>`<div class="kick">THE YEAR · 05</div><div class="big">${count(y.prs,a/1.6)}</div><div class="unit">personal records</div><div class="sub">and ${count(y.cal,a/1.6)} kcal burned along the way.</div>`,
+   ()=>{const M='JFMAMJJASOND',mx=Math.max(...y.month.map(m=>m[0]));return `<div class="kick">THE YEAR · 06</div><div class="unit" style="margin:0">Month by month</div><div class="sub" style="margin-top:12px">Most km in May. Most climbing in September.</div><div class="months">${y.month.map((m,i)=>{const g=eo(cl((a-.3-i*.12)/.6));return `<div><span class="v" style="opacity:${g}">${fmt(m[0])}</span><div class="bar ${m[1]>1000?'r':''}" style="height:${m[0]/mx*82*g}%"></div><span class="l">${M[i]}</span></div>`}).join('')}</div><div class="sub" style="font-size:30px"><span style="color:#ff5a1f">■</span> months with 1,000+ m climbed</div>`},
+   ()=>{const st=new Date(2026,0,1),off=(st.getDay()+6)%7,shown=Math.floor(cl((a-.3)/4)*365);let c='',act=0;for(let i=0;i<off;i++)c+='<i style="background:none"></i>';
+    for(let d=0;d<365;d++){const dt=new Date(2026,0,1+d),key=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'),m=y.daymin[key]||0;if(d<shown&&m)act++;
+     c+=`<i style="${d<shown&&m?`background:rgba(255,90,31,${(.3+.7*Math.min(1,m/120)).toFixed(2)})`:''}"></i>`}
+    return `<div class="kick">THE YEAR · 07</div><div class="big">${act}<span style="font-size:140px;color:#b5a8a6"> / 365</span></div><div class="unit">days you showed up</div><div class="cal">${c}</div>`}];
+  scene(B[k](),o);
+  if(u<.25)vis('#flash',(.25-u)/.25*.9);
+ } else if(t<O0){const k=Math.floor((t-R0)/RACE),tau=t-R0-k*RACE,w=W[k],ev=w.ev;if(cur!==w){show(w);smooth=null}
+  vis('#dim',0);vis('#scene',0);runner.visible=true;
+  const IN=2.6,RUN=10.8,p=tau<IN?0:cl(ease(cl((tau-IN)/RUN)));const s=state(w,p);
+  runner.position.set(s.pos.x,w.H(s.pos.x,s.pos.z),s.pos.z);runner.rotation.y=Math.atan2(s.tan.x,s.tan.z);
+  phase+=(tau>IN&&p<1)?.5:0;const sw=Math.sin(phase)*.75;legL.rotation.x=sw;legR.rotation.x=-sw;armL.rotation.x=-sw*.8;armR.rotation.x=sw*.8;ring.scale.setScalar(1+(Math.sin(t*8)+1)*.18);
+  runner.scale.setScalar(1.6);
+  const sideSign=Math.sin(tau*.25+k)>0?1:-1,side=new THREE.Vector3(s.tan.z,0,-s.tan.x),ch=tmp.copy(runner.position).addScaledVector(s.tan,-140).addScaledVector(side,70*sideSign).add(new THREE.Vector3(0,95,0));
+  if(!smooth)smooth=ch.clone();else smooth.lerp(ch,.06);
+  const lk=runner.position.clone().addScaledVector(s.tan,35).add(new THREE.Vector3(0,6,0));
+  const ov=overview(w,k*1.3+tau*.06),wIn=ease(cl(tau/IN)),wOut=ease(cl((tau-(IN+RUN))/(RACE-IN-RUN)));const wc=wIn*(1-wOut);
+  C.position.copy(ov).lerp(smooth,wc);look.copy(w.center).lerp(lk,wc);const gy=C.position.y-w.H(C.position.x,C.position.z);if(gy<20)C.position.y+=20-gy;C.lookAt(look);
+  w.t2.geometry.setDrawRange(0,Math.floor(s.u*w.segs)*48);
+  vis('#tag',1);vis('#shade',1);vis('#title',cl(tau/.6));vis('#hud',cl((tau-1)/.6));
+  $('#cnt').textContent='RACE '+(k+1)+' / 5';$('#tno').textContent=String(k+1).padStart(2,'0');$('#tt').textContent=ev.title.replace(' · ',' — ');
+  $('#tp').innerHTML=`<i style="background:${ev.color}"></i>`+new Date(ev.date+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})+' · '+ev.place;
+  $('#hD').textContent=fmt(s.d/1000,1)+' km';$('#hA').textContent=fmt(s.alt)+' m';$('#hT').textContent=hms(s.t);$('#hH').textContent=s.hr>40?Math.round(s.hr):'–';prof(w,s.d,s.alt);
+  if(tau>IN+RUN){const a=cl((tau-IN-RUN)/.35);vis('#stamp',a*cl((RACE-tau)/.3));const dnf=/DNF/.test(ev.title);
+   $('#stamp').innerHTML=(k===2?fmt(ev.dist,1)+' km':'+'+fmt(ev.gain)+' m')+`<small>${dnf?'CLIMBED · DNF AT '+fmt(ev.dist,1)+' KM':k===2?'LONGEST DAY · '+ev.prs+' PRs':'CLIMBED IN '+hms(ev.elapsed)}</small>`;$('#stamp').style.transform=`scale(${.85+.15*eo(a)})`}
+  if(tau<.25)vis('#flash',(.25-tau)/.25*.9);
+ } else {const u=t-O0;backdrop(W[4],u,2.2,.45+cl((u-24)/4)*.55);
+  const Q=[[0,3,`<div class="ty" style="font-size:100px">${fmt(y.rungain)} m up.</div>`],
+   [3,6,`<div class="ty" style="font-size:100px">${fmt(y.runkm,1)} km of road and trail.</div>`],
+   [6,9,`<div class="ty" style="font-size:100px">Five races.<br>One <em>DNF.</em></div>`],
+   [9,12.5,`<div class="ty" style="font-size:100px">Every kilometre<br>still counted.</div>`],
+   [12.5,17,`<div class="ty">Thank you,<br><em>2026.</em></div>`],
+   [17,21.5,`<div class="ty">See you,<br><em>2027.</em></div>`],
+   [21.5,26.5,`<div class="kick">GAS TERUS</div><div class="ty">SiksoKonco.</div><div class="sub">Merbabu, we have unfinished business.</div>`],
+   [26.5,30.1,`<div class="kick" style="text-align:center;margin:0">SIKSOKONCO · 2026 → 2027</div>`]];
+  const q=Q.find(x=>u>=x[0]&&u<x[1]);scene(q[2],fade(u,q[0],q[1],.4));
+  if(u<.25)vis('#flash',(.25-u)/.25*.9)}
+ R.render(S,C)};
+window.ready=fetch('data.json').then(r=>r.json()).then(d=>{D=d;W=d.events.map(build);return window.TOTAL});
+}
+</script></body></html>
